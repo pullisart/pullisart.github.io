@@ -15,6 +15,7 @@
   const titleYear = (w) => w.title + (w.year ? ", " + w.year : "");
   const workUrl = (w) => "work.html?id=" + encodeURIComponent(w.id);
   const altText = (w) => w.alt || [w.title + " by " + (SITE.artist || "the artist"), w.medium].filter(Boolean).join(", ");
+  const ref = (x) => x.title + (x.no ? " (" + x.no + ")" : "");
   const mailto = (subject) => "mailto:" + (SITE.email || "") + "?subject=" + encodeURIComponent(subject);
 
   /* ---------- Site-wide details (email, social links, year) ---------- */
@@ -66,7 +67,7 @@
       <img src="${esc(e.image)}" alt="${esc(e.title + " — limited edition print by " + (SITE.artist || "the artist"))}" loading="lazy" decoding="async" data-zoom="${esc(e.image)}" style="cursor:zoom-in">
       <div class="cap"><span class="t">${esc(titleYear(e))}</span><span class="s meta muted">${esc(e.no)}</span></div>
       ${facts ? `<p class="meta muted" style="margin:4px 0 0">${esc(facts)}</p>` : ""}
-      <a class="meta" href="${esc(mailto("Edition: " + e.title + " (" + e.no + ")"))}">Reserve this edition →</a>
+      <a class="meta" href="${esc(mailto("Edition: " + ref(e)))}">Reserve this edition →</a>
     </article>`;
   };
 
@@ -147,7 +148,7 @@
             <p class="meta muted" style="margin:0 0 10px">${esc(w.no)}</p>
             <h1>${esc(w.title)}</h1>
             <dl class="meta"><dt>Details</dt>${lines}${status ? `<dd class="muted">${esc(status)}</dd>` : ""}</dl>
-            <a class="inquire" href="${esc(mailto((ask ? "Inquiry: " : "About: ") + w.title + " (" + w.no + ")"))}">${ask ? "Inquire about this work →" : "Ask about this work →"}</a>
+            <a class="inquire" href="${esc(mailto((ask ? "Inquiry: " : "About: ") + ref(w)))}">${ask ? "Inquire about this work →" : "Ask about this work →"}</a>
             <p class="inquire-note meta muted">${esc(SITE.email)}</p>
           </div>
           <div class="measure">${w.text ? `<p>${esc(w.text)}</p>` : ""}</div>

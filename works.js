@@ -16,7 +16,7 @@ window.SITE = {
   instagram: "https://instagram.com/pullis.art",
   x: "https://twitter.com/PullisArt",
   shop: "https://pullisart.bigcartel.com", // optional: link shown on Editions. Use "" to hide it.
-  hero: "duality"                        // id of the painting shown first on the homepage
+  hero: "azure"                          // id of the work shown first on the homepage
 };
 
 /* ---------------------------------------------------------------------
@@ -31,6 +31,453 @@ window.SITE = {
    ------------------------------------------------------------------- */
 
 window.WORKS = [
+  /* ---------- DIGITAL WORKS (from your print files) ---------- */
+  {
+    id: "2", no: "", title: "2", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "2.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "azure", no: "", title: "Azure", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "azure.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "birth-of-doubts", no: "", title: "Birth of Doubts", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "birth-of-doubts.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "brivido", no: "", title: "Brivido", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "brivido.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "broken-tears", no: "", title: "Broken Tears", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "broken-tears.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "danza-malinconica", no: "", title: "Danza Malinconica", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "danza-malinconica.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "disordine", no: "", title: "Disordine", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "disordine.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "distacco", no: "", title: "Distacco", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "distacco.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "distract-yourself", no: "", title: "Distract Yourself", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "distract-yourself.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "espressione", no: "", title: "Espressione", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "espressione.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "fast-movement", no: "", title: "Fast Movement", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "fast-movement.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "flusso-indefinito", no: "", title: "Flusso Indefinito", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "flusso-indefinito.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "folies", no: "", title: "Folies", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "folies.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "freedom", no: "", title: "Freedom", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: true,
+    image: "freedom.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "generazione-di-colori", no: "", title: "Generazione di Colori", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "generazione-di-colori.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "geometry-2", no: "", title: "Geometry 2", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "geometry-2.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "geometry-3", no: "", title: "Geometry 3", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "geometry-3.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "geometry-4", no: "", title: "Geometry 4", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "geometry-4.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "geometry-1", no: "", title: "Geometry 1", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "geometry-1.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "gioia", no: "", title: "Gioia", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "gioia.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "graffio", no: "", title: "Graffio", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "graffio.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "half", no: "", title: "Half", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "half.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "hot-waves", no: "", title: "Hot Waves", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "hot-waves.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "icy-heart", no: "", title: "Icy Heart", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "icy-heart.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "immersion", no: "", title: "Immersion", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "immersion.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "infinite-paths", no: "", title: "Infinite Paths", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "infinite-paths.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "legame", no: "", title: "Legame", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "legame.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "light-pink", no: "", title: "Light Pink", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "light-pink.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "light-windy", no: "", title: "Light Windy", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "light-windy.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "little-things", no: "", title: "Little Things", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "little-things.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "loud", no: "", title: "Loud", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: true,
+    image: "loud.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "miraggio", no: "", title: "Miraggio", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "miraggio.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "mite", no: "", title: "Mite", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "mite.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "nature-viva", no: "", title: "Nature Viva", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "nature-viva.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "nuove-sensazioni", no: "", title: "Nuove Sensazioni", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "nuove-sensazioni.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "passion", no: "", title: "Passion", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "passion.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "pescatrice-di-sogni", no: "", title: "Pescatrice di Sogni", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: true,
+    image: "pescatrice-di-sogni.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "red-passion", no: "", title: "Red Passion", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "red-passion.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "rosso", no: "", title: "Rosso", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "rosso.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "same-different", no: "", title: "Same Different", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "same-different.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "seasons", no: "", title: "Seasons", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "seasons.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "semplicita", no: "", title: "Semplicità", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "semplicita.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "serenity-1", no: "", title: "Serenity 1", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "serenity-1.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "serenity-2", no: "", title: "Serenity 2", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "serenity-2.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "serenity-3", no: "", title: "Serenity 3", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "serenity-3.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "serenity-4", no: "", title: "Serenity 4", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "serenity-4.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "serenity-5", no: "", title: "Serenity 5", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "serenity-5.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "sfumature", no: "", title: "Sfumature", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "sfumature.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "sguardo-complice", no: "", title: "Sguardo Complice", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "sguardo-complice.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "shock", no: "", title: "Shock", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "shock.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "slow-creation", no: "", title: "Slow Creation", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "slow-creation.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "slow-time", no: "", title: "Slow Time", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "slow-time.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "soffice", no: "", title: "Soffice", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "soffice.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "stelle-di-colori", no: "", title: "Stelle di Colori", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "stelle-di-colori.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "sudden-coldness", no: "", title: "Sudden Coldness", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "sudden-coldness.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "suoni-veloci", no: "", title: "Suoni Veloci", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: true,
+    image: "suoni-veloci.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "suono-del-silenzio", no: "", title: "Suono del Silenzio", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "suono-del-silenzio.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "sweet-dance", no: "", title: "Sweet Dance", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "sweet-dance.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "taglio-indefinito", no: "", title: "Taglio Indefinito", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: true,
+    image: "taglio-indefinito.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "tired", no: "", title: "Tired", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "tired.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "unnecessary-suffering", no: "", title: "Unnecessary Suffering", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "unnecessary-suffering.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "untitled-45", no: "", title: "Untitled 45", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "untitled-45.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "untitled", no: "", title: "Untitled", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "untitled.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "untitled-1", no: "", title: "Untitled 1", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "untitled-1.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "untitled-2", no: "", title: "Untitled 2", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "untitled-2.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "untitledd", no: "", title: "Untitledd", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "untitledd.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "vento-pungente", no: "", title: "Vento Pungente", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "vento-pungente.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "viaggio", no: "", title: "Viaggio", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "viaggio.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "visione-contorta", no: "", title: "Visione Contorta", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "visione-contorta.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "visual-silence", no: "", title: "Visual Silence", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: true,
+    image: "visual-silence.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "vita", no: "", title: "Vita", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "vita.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "wall", no: "", title: "Wall", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "wall.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "who-is-watching", no: "", title: "Who Is Watching", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "who-is-watching.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "yellow-dreams", no: "", title: "Yellow Dreams", year: "",
+    category: "digital", medium: "Digital work", size: "", status: "",
+    selected: false,
+    image: "yellow-dreams.jpg", more: [], text: "", exhibitions: []
+  },
+
+  /* ---------- PAINTINGS (photos to come) ---------- */
   {
     id: "duality",                       // used in the web address: work.html?id=duality
     no: "PA-001",                        // catalogue number
@@ -40,7 +487,7 @@ window.WORKS = [
     medium: "Acrylic on canvas",
     size: "50 × 70 cm",
     status: "available",
-    selected: true,
+    selected: false,
     image: "duality.svg",
     more: ["duality-detail.svg"],
     text: "",                            // optional: 2–4 sentences about the work
@@ -55,7 +502,7 @@ window.WORKS = [
     medium: "",
     size: "",
     status: "collection",
-    selected: true,
+    selected: false,
     image: "panorama.svg",
     more: [],
     text: "",
@@ -70,7 +517,7 @@ window.WORKS = [
     medium: "",
     size: "",
     status: "collection",
-    selected: true,
+    selected: false,
     image: "inside-the-point.svg",
     more: [],
     text: "",
@@ -105,9 +552,9 @@ window.WORKS = [
    ------------------------------------------------------------------- */
 
 window.EDITIONS = [
-  { id: "sweet-dance", no: "PE-001", title: "Sweet Dance", year: "", edition: "", available: "", price: "", image: "sweet-dance.svg" },
-  { id: "untitled-45", no: "PE-002", title: "Untitled 45", year: "", edition: "", available: "", price: "", image: "untitled-45.svg" },
-  { id: "geometry-1", no: "PE-003", title: "Geometry 1", year: "", edition: "", available: "", price: "", image: "geometry-1.svg" },
-  { id: "soffice", no: "PE-004", title: "Soffice", year: "", edition: "", available: "", price: "", image: "soffice.svg" },
-  { id: "generazione-di-colori", no: "PE-005", title: "Generazione di Colori", year: "", edition: "", available: "", price: "", image: "generazione-di-colori.svg" }
+  { id: "sweet-dance", no: "PE-001", title: "Sweet Dance", year: "", edition: "", available: "", price: "", image: "sweet-dance.jpg" },
+  { id: "untitled-45", no: "PE-002", title: "Untitled 45", year: "", edition: "", available: "", price: "", image: "untitled-45.jpg" },
+  { id: "geometry-1", no: "PE-003", title: "Geometry 1", year: "", edition: "", available: "", price: "", image: "geometry-1.jpg" },
+  { id: "soffice", no: "PE-004", title: "Soffice", year: "", edition: "", available: "", price: "", image: "soffice.jpg" },
+  { id: "generazione-di-colori", no: "PE-005", title: "Generazione di Colori", year: "", edition: "", available: "", price: "", image: "generazione-di-colori.jpg" }
 ];

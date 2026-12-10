@@ -26,7 +26,7 @@ window.SITE = {
              (collection = "Private collection", nfs = "Not for sale")
    selected: true  → also shown in "Selected works" on the homepage
              (choose 3, 6 or 9 works so the rows of three stay complete)
-   image:    the main photograph (put the file in images/works/)
+   image:    the main photograph (put the file in )
    more:     extra photographs: detail, installation, scale
    ------------------------------------------------------------------- */
 
@@ -41,8 +41,8 @@ window.WORKS = [
     size: "50 × 70 cm",
     status: "available",
     selected: true,
-    image: "images/works/duality.svg",
-    more: ["images/works/duality-detail.svg"],
+    image: "duality.svg",
+    more: ["duality-detail.svg"],
     text: "",                            // optional: 2–4 sentences about the work
     exhibitions: ["taipei-2025"]
   },
@@ -56,7 +56,7 @@ window.WORKS = [
     size: "",
     status: "collection",
     selected: true,
-    image: "images/works/panorama.svg",
+    image: "panorama.svg",
     more: [],
     text: "",
     exhibitions: []
@@ -71,7 +71,7 @@ window.WORKS = [
     size: "",
     status: "collection",
     selected: true,
-    image: "images/works/inside-the-point.svg",
+    image: "inside-the-point.svg",
     more: [],
     text: "",
     exhibitions: []
@@ -86,7 +86,7 @@ window.WORKS = [
     size: "",
     status: "collection",
     selected: false,
-    image: "images/works/untitled-pullis.svg",
+    image: "untitled-pullis.svg",
     more: [],
     text: "",
     exhibitions: []
@@ -105,9 +105,9 @@ window.WORKS = [
    ------------------------------------------------------------------- */
 
 window.EDITIONS = [
-  { id: "sweet-dance", no: "PE-001", title: "Sweet Dance", year: "", edition: "", available: "", price: "", image: "images/editions/sweet-dance.svg" },
-  { id: "untitled-45", no: "PE-002", title: "Untitled 45", year: "", edition: "", available: "", price: "", image: "images/editions/untitled-45.svg" },
-  { id: "geometry-1", no: "PE-003", title: "Geometry 1", year: "", edition: "", available: "", price: "", image: "images/editions/geometry-1.svg" },
-  { id: "soffice", no: "PE-004", title: "Soffice", year: "", edition: "", available: "", price: "", image: "images/editions/soffice.svg" },
-  { id: "generazione-di-colori", no: "PE-005", title: "Generazione di Colori", year: "", edition: "", available: "", price: "", image: "images/editions/generazione-di-colori.svg" }
+  { id: "sweet-dance", no: "PE-001", title: "Sweet Dance", year: "", edition: "", available: "", price: "", image: "sweet-dance.svg" },
+  { id: "untitled-45", no: "PE-002", title: "Untitled 45", year: "", edition: "", available: "", price: "", image: "untitled-45.svg" },
+  { id: "geometry-1", no: "PE-003", title: "Geometry 1", year: "", edition: "", available: "", price: "", image: "geometry-1.svg" },
+  { id: "soffice", no: "PE-004", title: "Soffice", year: "", edition: "", available: "", price: "", image: "soffice.svg" },
+  { id: "generazione-di-colori", no: "PE-005", title: "Generazione di Colori", year: "", edition: "", available: "", price: "", image: "generazione-di-colori.svg" }
 ];

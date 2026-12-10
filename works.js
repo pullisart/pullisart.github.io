@@ -31,6 +31,68 @@ window.SITE = {
    ------------------------------------------------------------------- */
 
 window.WORKS = [
+  /* ---------- PAINTINGS ---------- */
+  {
+    id: "duality",                       // used in the web address: work.html?id=duality
+    no: "PA-001",                        // catalogue number
+    title: "Duality",
+    year: "",                            // e.g. "2024"
+    category: "painting",            // painting | paper | digital
+    medium: "Acrylic on canvas",
+    size: "50 × 70 cm",
+    status: "available",
+    selected: true,
+    image: "duality.jpg",
+    more: [],
+    text: "",                            // optional: 2–4 sentences about the work
+    exhibitions: ["taipei-2025"]
+  },
+  {
+    id: "panorama",
+    no: "PA-002",
+    title: "Panorama",
+    year: "",
+    category: "painting",
+    medium: "",
+    size: "",
+    status: "collection",
+    selected: true,
+    image: "panorama.jpg",
+    more: [],
+    text: "",
+    exhibitions: []
+  },
+  {
+    id: "inside-the-point",
+    no: "PA-003",
+    title: "Inside the Point",
+    year: "",
+    category: "painting",
+    medium: "",
+    size: "",
+    status: "collection",
+    selected: true,
+    image: "inside-the-point.jpg",
+    more: [],
+    text: "",
+    exhibitions: []
+  },
+  {
+    id: "untitled-pullis",
+    no: "PA-004",
+    title: "Untitled Pullis",
+    year: "",
+    category: "painting",
+    medium: "",
+    size: "",
+    status: "collection",
+    selected: false,
+    image: "untitled-pullis.jpg",
+    more: [],
+    text: "",
+    exhibitions: []
+  },
+
   /* ---------- DIGITAL WORKS (from your print files) ---------- */
   {
     id: "2", no: "", title: "2", year: "",
@@ -475,68 +537,6 @@ window.WORKS = [
     category: "digital", medium: "Digital work", size: "", status: "",
     selected: false,
     image: "yellow-dreams.jpg", more: [], text: "", exhibitions: []
-  },
-
-  /* ---------- PAINTINGS (photos to come) ---------- */
-  {
-    id: "duality",                       // used in the web address: work.html?id=duality
-    no: "PA-001",                        // catalogue number
-    title: "Duality",
-    year: "",                            // e.g. "2024"
-    category: "painting",            // painting | paper | digital
-    medium: "Acrylic on canvas",
-    size: "50 × 70 cm",
-    status: "available",
-    selected: false,
-    image: "duality.svg",
-    more: ["duality-detail.svg"],
-    text: "",                            // optional: 2–4 sentences about the work
-    exhibitions: ["taipei-2025"]
-  },
-  {
-    id: "panorama",
-    no: "PA-002",
-    title: "Panorama",
-    year: "",
-    category: "painting",
-    medium: "",
-    size: "",
-    status: "collection",
-    selected: false,
-    image: "panorama.svg",
-    more: [],
-    text: "",
-    exhibitions: []
-  },
-  {
-    id: "inside-the-point",
-    no: "PA-003",
-    title: "Inside the Point",
-    year: "",
-    category: "painting",
-    medium: "",
-    size: "",
-    status: "collection",
-    selected: false,
-    image: "inside-the-point.svg",
-    more: [],
-    text: "",
-    exhibitions: []
-  },
-  {
-    id: "untitled-pullis",
-    no: "PA-004",
-    title: "Untitled Pullis",
-    year: "",
-    category: "painting",
-    medium: "",
-    size: "",
-    status: "collection",
-    selected: false,
-    image: "untitled-pullis.svg",
-    more: [],
-    text: "",
-    exhibitions: []
   }
 
   /* TO ADD A WORK: copy one block from { to }, paste it above this note,

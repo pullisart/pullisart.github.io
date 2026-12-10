@@ -15,7 +15,6 @@ window.SITE = {
   email: "pullisart@gmail.com",          // the address shown on every page
   instagram: "https://instagram.com/pullis.art",
   x: "https://twitter.com/PullisArt",
-  shop: "https://pullisart.bigcartel.com", // optional: link shown on Editions. Use "" to hide it.
   hero: "azure"                          // id of the work shown first on the homepage
 };
 
@@ -552,11 +551,11 @@ window.WORKS = [
    ------------------------------------------------------------------- */
 
 window.EDITIONS = [
-  { id: "sweet-dance", no: "PE-001", title: "Sweet Dance", year: "", edition: "", available: "", price: "", image: "sweet-dance.jpg" },
-  { id: "untitled-45", no: "PE-002", title: "Untitled 45", year: "", edition: "", available: "", price: "", image: "untitled-45.jpg" },
-  { id: "geometry-1", no: "PE-003", title: "Geometry 1", year: "", edition: "", available: "", price: "", image: "geometry-1.jpg" },
-  { id: "soffice", no: "PE-004", title: "Soffice", year: "", edition: "", available: "", price: "", image: "soffice.jpg" },
-  { id: "generazione-di-colori", no: "PE-005", title: "Generazione di Colori", year: "", edition: "", available: "", price: "", image: "generazione-di-colori.jpg" }
+  { id: "sweet-dance", no: "PE-001", title: "Sweet Dance", year: "", edition: "Edition of 2", available: "1 available", price: "", image: "sweet-dance.jpg" },
+  { id: "untitled-45", no: "PE-002", title: "Untitled 45", year: "", edition: "Edition of 2", available: "1 available", price: "", image: "untitled-45.jpg" },
+  { id: "geometry-1", no: "PE-003", title: "Geometry 1", year: "", edition: "Edition of 2", available: "1 available", price: "", image: "geometry-1.jpg" },
+  { id: "soffice", no: "PE-004", title: "Soffice", year: "", edition: "Edition of 2", available: "1 available", price: "", image: "soffice.jpg" },
+  { id: "generazione-di-colori", no: "PE-005", title: "Generazione di Colori", year: "", edition: "Edition of 2", available: "1 available", price: "", image: "generazione-di-colori.jpg" }
 ];
 
 /* ---------------------------------------------------------------------

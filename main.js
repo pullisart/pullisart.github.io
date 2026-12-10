@@ -24,7 +24,6 @@
   $$('[data-site="instagram"]').forEach((a) => { a.href = SITE.instagram || "#"; });
   $$('[data-site="x"]').forEach((a) => { a.href = SITE.x || "#"; });
   $$('[data-site="year"]').forEach((el) => { el.textContent = new Date().getFullYear(); });
-  $$('[data-site="shop"]').forEach((a) => { if (SITE.shop) a.href = SITE.shop; else a.closest("[data-optional]")?.remove(); });
 
   /* ---------- Navigation ---------- */
   const header = $(".site-header");

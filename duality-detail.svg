@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000" viewBox="0 0 1400 1000">
+  <rect width="1400" height="1000" fill="#ddd8ce"/>
+  <rect x="40" y="40" width="1320" height="920" fill="none" stroke="#151515" stroke-opacity=".12" stroke-width="2"/>
+  <text x="700" y="500" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="55" fill="#151515" fill-opacity=".7">Duality — detail</text>
+  <text x="700" y="570" text-anchor="middle" font-family="Menlo, monospace" font-size="30" fill="#151515" fill-opacity=".45">Replace with a close detail</text>
+</svg>

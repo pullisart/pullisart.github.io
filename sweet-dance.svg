@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250" viewBox="0 0 1000 1250">
+  <rect width="1000" height="1250" fill="#e5e0d7"/>
+  <rect x="40" y="40" width="920" height="1170" fill="none" stroke="#151515" stroke-opacity=".12" stroke-width="2"/>
+  <text x="500" y="625" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="55" fill="#151515" fill-opacity=".7">Sweet Dance</text>
+  <text x="500" y="695" text-anchor="middle" font-family="Menlo, monospace" font-size="30" fill="#151515" fill-opacity=".45">Edition · replace image</text>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000">
+  <rect width="1500" height="1000" fill="#e9e5dd"/>
+  <rect x="40" y="40" width="1420" height="920" fill="none" stroke="#151515" stroke-opacity=".12" stroke-width="2"/>
+  <text x="750" y="500" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="55" fill="#151515" fill-opacity=".7">Taipei 2025–26</text>
+  <text x="750" y="570" text-anchor="middle" font-family="Menlo, monospace" font-size="30" fill="#151515" fill-opacity=".45">Installation view · replace</text>
+</svg>

@@ -566,19 +566,23 @@ window.EDITIONS = [
            (leave "" when the show is over)
    about:  one sentence about the venue (shown with "On view now")
    address: street address; a "Map" link is made from it automatically
+   poster: file name of the exhibition poster (or "" for none)
    link:   "#taipei-2025" opens the full exhibition section on the page
    ------------------------------------------------------------------- */
 
 window.EXHIBITIONS = [
-  { year: "2026", title: "Infinito Cucina", place: "Infinito Cucina", city: "Taipei", dates: "6 December 2026", kind: "Solo exhibition",
+  { year: "2026", title: "Italian Aperitivo", place: "Infinito Cucina", city: "Taipei", dates: "Sunday 6 December 2026", kind: "Solo exhibition",
     onView: "Four major works on permanent display",
     about: "An intimate Italian omakase restaurant by chef Francesco Stagliano, open by reservation.",
-    address: "No. 138-3, Section 4, Civic Boulevard, Da\u2019an District, Taipei", link: "" },
-  { year: "2026", title: "CHiA Caf\u00e9", place: "", city: "Taipei", dates: "13\u201330 August 2026", kind: "Solo exhibition", onView: "", about: "", address: "", link: "" },
-  { year: "2026", title: "Drubiaglissima", place: "", city: "Avigliana, Turin", dates: "25 July 2026", kind: "Solo exhibition", onView: "", about: "", address: "", link: "" },
+    address: "No. 138-3, Section 4, Civic Boulevard, Da\u2019an District, Taipei", poster: "poster-infinito-cucina-2026.jpg", link: "" },
+  { year: "2026", title: "Back to the Beginning (\u56de\u5230\u521d\u5fc3)", place: "CHiA Caf\u00e9 \u5609\u9ede\u5496\u5561", city: "Taipei", dates: "13\u201330 August 2026", kind: "Solo exhibition",
+    onView: "", about: "", address: "No. 291, Section 1, Dihua Street, Taipei", poster: "poster-chia-cafe-2026.jpg", link: "" },
+  { year: "2026", title: "Drubiaglissima", place: "", city: "Avigliana, Turin", dates: "25 July 2026", kind: "Solo exhibition",
+    onView: "", about: "", address: "", poster: "poster-drubiaglissima-2026.jpg", link: "" },
   { year: "2025\u201326", title: "Pullis \u2014 Solo Exhibition", place: "\u5927\u6a4b\u753a Ohashicho", city: "Taipei", dates: "8 November 2025 \u2013 4 January 2026", kind: "Solo exhibition",
     onView: "Major works on permanent display",
     about: "A select shop for trend pieces and vintage finds in the old Dadaocheng neighbourhood.",
-    address: "No. 172, Anxi Street, Datong District, Taipei", link: "#taipei-2025" },
-  { year: "2023", title: "Sharewood", place: "", city: "Turin", dates: "5\u201317 June 2023", kind: "Solo exhibition", onView: "", about: "", address: "", link: "" }
+    address: "No. 172, Anxi Street, Datong District, Taipei", poster: "poster-taipei-2025.jpg", link: "#taipei-2025" },
+  { year: "2023", title: "Sharewood", place: "", city: "Turin", dates: "5\u201317 June 2023", kind: "Solo exhibition",
+    onView: "", about: "", address: "", poster: "", link: "" }
 ];

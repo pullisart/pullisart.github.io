@@ -132,7 +132,8 @@
   if (listEl) listEl.innerHTML = SHOWS.map((s) => {
     const inner = `<span class="meta">${esc(s.year)}</span>
       <span><span class="t">${esc(s.title)}</span><br><span class="meta muted">${esc([s.place, s.dates, s.kind].filter(Boolean).join(" \u00b7 "))}</span></span>
-      <span class="muted">${esc(s.city)}</span>`;
+      <span class="muted">${esc(s.city)}</span>
+      ${s.poster ? `<span class="poster-thumb" data-zoom="${esc(s.poster)}" title="View poster"><img src="${esc(s.poster)}" alt="${esc("Poster: " + s.title)}" loading="lazy"></span>` : "<span></span>"}`;
     return `<li>${s.link ? `<a href="${esc(s.link)}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
   }).join("");
   $$('[data-render="on-view"]').forEach((viewEl) => {

@@ -199,9 +199,11 @@ dialog.zoom .close { position: absolute; top: 18px; right: var(--page); font: in
 @media (max-width: 760px) { .split { grid-template-columns: minmax(0, 1fr); } }
 
 .show-list { border-top: 1px solid var(--line); margin: 0; padding: 0; list-style: none; }
-.show-list li a { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.show-list li > a, .show-list li > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
 .show-list li a:hover { text-decoration: none; background: rgba(0,0,0,.025); }
-@media (max-width: 560px) { .show-list li a { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+@media (max-width: 560px) { .show-list li > a, .show-list li > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+.show-list .t { font-size: 17px; }
+.on-view { margin-bottom: clamp(56px, 7vw, 96px); }
 .show { padding: var(--section) var(--page) 0; }
 .show header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px var(--gap-x); margin-bottom: clamp(48px, 6vw, 88px); }
 .show header h2 { font-size: var(--title); font-weight: 500; line-height: 1.08; letter-spacing: -.015em; margin: 0 0 14px; }
@@ -235,3 +237,5 @@ dialog.zoom .close { position: absolute; top: 18px; right: var(--page); font: in
   border-top: 1px solid var(--line);
 }
 .site-footer .links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+
+.about-venue { display: inline-block; margin: 6px 0 4px; font-size: 15px; max-width: 36rem; }

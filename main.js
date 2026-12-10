@@ -7,6 +7,7 @@
   const SITE = window.SITE || {};
   const WORKS = window.WORKS || [];
   const EDITIONS = window.EDITIONS || [];
+  const SHOWS = window.EXHIBITIONS || [];
   const STATUS = { available: "Available", reserved: "Reserved", collection: "Private collection", nfs: "Not for sale" };
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -124,6 +125,40 @@
     const list = WORKS.filter((w) => (w.exhibitions || []).includes(el.dataset.show));
     fill(el, list.map(card).join(""), "Works from this exhibition will appear here.");
   });
+
+
+  /* ---------- Exhibitions: list, "On view now", CV ---------- */
+  const listEl = $('[data-render="shows"]');
+  if (listEl) listEl.innerHTML = SHOWS.map((s) => {
+    const inner = `<span class="meta">${esc(s.year)}</span>
+      <span><span class="t">${esc(s.title)}</span><br><span class="meta muted">${esc([s.place, s.dates, s.kind].filter(Boolean).join(" \u00b7 "))}</span></span>
+      <span class="muted">${esc(s.city)}</span>`;
+    return `<li>${s.link ? `<a href="${esc(s.link)}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
+  }).join("");
+  $$('[data-render="on-view"]').forEach((viewEl) => {
+    const now = SHOWS.filter((s) => s.onView);
+    if (!now.length) { viewEl.closest("section")?.remove(); return; }
+    viewEl.innerHTML = now.map((s) => {
+      const name = s.place || s.title;
+      const map = s.address ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name.replace(/^[^A-Za-z]+/, "") + ", " + s.address) : "";
+      return `<li><div>
+        <span class="meta">Now</span>
+        <span><span class="t">${esc(name)}</span><br>
+          <span class="meta muted">${esc(s.onView)}</span>
+          ${s.about ? `<br><span class="muted about-venue">${esc(s.about)}</span>` : ""}
+          ${s.address ? `<br><span class="meta">${esc(s.address)}</span><br><a class="meta" href="${esc(map)}" target="_blank" rel="noopener">Open in Google Maps \u2192</a>` : ""}</span>
+        <span class="muted">${esc(s.city)}</span></div></li>`;
+    }).join("");
+  });
+  const cvEl = $('[data-render="cv-shows"]');
+  if (cvEl) {
+    const groups = [["Solo exhibitions", (s) => /solo/i.test(s.kind)], ["Group exhibitions", (s) => /group/i.test(s.kind)], ["Exhibitions", (s) => !/solo|group/i.test(s.kind || "")]];
+    cvEl.innerHTML = groups.map(([name, test]) => {
+      const list = SHOWS.filter(test);
+      return list.length ? `<dt class="meta muted">${name}</dt>` + list.map((s) =>
+        `<dd><span class="meta">${esc(s.year)}</span><span>${esc([s.title, s.place, s.city].filter(Boolean).join(", "))}</span></dd>`).join("") : "";
+    }).join("");
+  }
 
   /* ---------- Single artwork page ---------- */
   const workEl = $('[data-render="work"]');

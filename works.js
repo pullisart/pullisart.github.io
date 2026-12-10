@@ -558,3 +558,27 @@ window.EDITIONS = [
   { id: "soffice", no: "PE-004", title: "Soffice", year: "", edition: "", available: "", price: "", image: "soffice.jpg" },
   { id: "generazione-di-colori", no: "PE-005", title: "Generazione di Colori", year: "", edition: "", available: "", price: "", image: "generazione-di-colori.jpg" }
 ];
+
+/* ---------------------------------------------------------------------
+   EXHIBITIONS — newest first, one block per show.
+   kind:   "Solo exhibition" or "Group exhibition" (the CV groups them)
+   onView: text shown under "On view now" while works are still there
+           (leave "" when the show is over)
+   about:  one sentence about the venue (shown with "On view now")
+   address: street address; a "Map" link is made from it automatically
+   link:   "#taipei-2025" opens the full exhibition section on the page
+   ------------------------------------------------------------------- */
+
+window.EXHIBITIONS = [
+  { year: "2026", title: "Infinito Cucina", place: "Infinito Cucina", city: "Taipei", dates: "6 December 2026", kind: "Solo exhibition",
+    onView: "Four major works on permanent display",
+    about: "An intimate Italian omakase restaurant by chef Francesco Stagliano, open by reservation.",
+    address: "No. 138-3, Section 4, Civic Boulevard, Da\u2019an District, Taipei", link: "" },
+  { year: "2026", title: "CHiA Caf\u00e9", place: "", city: "Taipei", dates: "13\u201330 August 2026", kind: "Solo exhibition", onView: "", about: "", address: "", link: "" },
+  { year: "2026", title: "Drubiaglissima", place: "", city: "Avigliana, Turin", dates: "25 July 2026", kind: "Solo exhibition", onView: "", about: "", address: "", link: "" },
+  { year: "2025\u201326", title: "Pullis \u2014 Solo Exhibition", place: "\u5927\u6a4b\u753a Ohashicho", city: "Taipei", dates: "8 November 2025 \u2013 4 January 2026", kind: "Solo exhibition",
+    onView: "Major works on permanent display",
+    about: "A select shop for trend pieces and vintage finds in the old Dadaocheng neighbourhood.",
+    address: "No. 172, Anxi Street, Datong District, Taipei", link: "#taipei-2025" },
+  { year: "2023", title: "Sharewood", place: "", city: "Turin", dates: "5\u201317 June 2023", kind: "Solo exhibition", onView: "", about: "", address: "", link: "" }
+];

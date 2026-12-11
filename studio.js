@@ -68,9 +68,11 @@
   if (hint) hint.textContent = touchy ? "Tap an icon to open it · drag icons anywhere" : "Double-click an icon to open it · drag icons anywhere";
   const clock = document.querySelector("[data-clock]");
   if (clock) {
+    // the time in the capital of the visitor's country (see places.js)
+    const place = window.visitorPlace ? window.visitorPlace(SITE.city || "Taipei", SITE.timeZone || "Asia/Taipei") : { city: SITE.city || "Taipei", timeZone: SITE.timeZone || "Asia/Taipei" };
     let fmt;
-    try { fmt = new Intl.DateTimeFormat("en-GB", { timeZone: SITE.timeZone || "Asia/Taipei", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }); } catch (e) { fmt = null; }
-    const tick = () => { if (fmt) clock.textContent = fmt.format(new Date()).replace(",", "") + " · " + (SITE.city || "Taipei"); };
+    try { fmt = new Intl.DateTimeFormat("en-GB", { timeZone: place.timeZone, weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }); } catch (e) { fmt = null; }
+    const tick = () => { if (fmt) clock.textContent = fmt.format(new Date()).replace(",", "") + " · " + place.city; };
     tick(); setInterval(tick, 15000);
   }
 
@@ -93,8 +95,7 @@
   const selected = WORKS.filter((w) => w.selected);
   const posters = SHOWS.filter((s) => s.poster).map((s) => s.poster);
 
-  /* The little picture in each folder comes from what the folder holds, at random,
-     and keeps changing now and then */
+  /* The little picture in each folder comes from what the folder holds, at random */
   const POOLS = {
     portfolio: (selected.length ? selected : WORKS).map((w) => w.image),
     paintings: paintings.map((w) => w.image),
@@ -146,19 +147,14 @@
   });
   const trash = icons.find((i) => i.id === "trash");
 
-  if (!still) icons.forEach((ic) => {
+  /* A new little picture in every folder each time the studio opens,
+     also when coming back with the browser's Back button */
+  const reshuffle = () => icons.forEach((ic) => {
     const pool = POOLS[ic.id] || [];
     const im = ic.el.querySelector(".peek");
-    if (!im || pool.length < 2) return;
-    const change = () => {
-      const next = any(pool);
-      const pre = new Image();
-      pre.onload = () => { im.classList.add("swap"); setTimeout(() => { im.src = pre.src; im.classList.remove("swap"); }, 320); };
-      pre.src = thumb(next);
-      setTimeout(change, 3200 + Math.random() * 4200);
-    };
-    setTimeout(change, 1800 + Math.random() * 4000);
+    if (im && pool.length > 1) im.src = thumb(any(pool));
   });
+  window.addEventListener("pageshow", (e) => { if (e.persisted) reshuffle(); });
 
   const place = (ic) => {
     const W = desk.clientWidth, H = desk.clientHeight;

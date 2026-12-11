@@ -37,12 +37,14 @@
   $$('[data-site="x"]').forEach((a) => { a.href = SITE.x || "#"; });
   $$('[data-site="year"]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
-  /* Local time in the artist's city, in the header */
+  /* In the header: the time in the capital of the visitor's country (Rome for Italy, Tokyo for Japan...),
+     worked out from the device's time zone by places.js; the artist's city if it cannot tell */
   const clocks = $$('[data-site="clock"]');
-  if (clocks.length && SITE.city && SITE.timeZone) {
+  const place = window.visitorPlace ? window.visitorPlace(SITE.city, SITE.timeZone) : { city: SITE.city, timeZone: SITE.timeZone };
+  if (clocks.length && place.city && place.timeZone) {
     let fmt;
-    try { fmt = new Intl.DateTimeFormat("en-GB", { timeZone: SITE.timeZone, hour: "2-digit", minute: "2-digit", hour12: false }); } catch (err) { fmt = null; }
-    const tick = () => clocks.forEach((el) => { el.textContent = SITE.city + " " + fmt.format(new Date()); });
+    try { fmt = new Intl.DateTimeFormat("en-GB", { timeZone: place.timeZone, hour: "2-digit", minute: "2-digit", hour12: false }); } catch (err) { fmt = null; }
+    const tick = () => clocks.forEach((el) => { el.textContent = place.city + " " + fmt.format(new Date()); });
     if (fmt) { tick(); setInterval(tick, 10000); }
   }
 

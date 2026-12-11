@@ -31,7 +31,7 @@
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="works.html" data-nav="works">Works</a>
-    <a href="editions.html" data-nav="editions">Editions</a>
+    <a href="collect.html" data-nav="collect">Collect</a>
     <a href="exhibitions.html" data-nav="exhibitions">Exhibitions</a>
     <a href="about.html" data-nav="about">About</a>
     <a href="contact.html" data-nav="contact">Contact</a>
@@ -45,7 +45,7 @@
     <noscript><p class="intro"><a href="works.html">See all works →</a></p></noscript>
     <div class="table-bar meta">
       <span class="table-hint"><span class="hint-mouse">Drag the works around · click one to open it</span><span class="hint-touch">Drag the works around · tap one to open it</span></span>
-      <span class="table-links"><button type="button" class="shuffle" data-shuffle>Shuffle</button><a href="works.html">All works →</a></span>
+      <span class="table-links"><button type="button" class="shuffle" data-shuffle>Shuffle</button><a href="#catalogue">All works ↓</a></span>
     </div>
   </section>
 
@@ -54,25 +54,32 @@
     <a class="meta" href="about.html">About the practice →</a>
   </section>
 
-  <section class="section" aria-labelledby="recent">
+  <section class="section" aria-labelledby="on-view">
     <div class="split">
-      <a href="exhibitions.html#taipei-2025" class="split-poster"><img src="t-poster-taipei-2025.jpg" data-full="poster-taipei-2025.jpg" alt="Poster, Pullis — Solo Exhibition, Taipei, 2025–26" loading="lazy"></a>
+      <a href="exhibitions.html#taipei-2025" class="split-poster"><img src="t-poster-taipei-2025.jpg" data-full="poster-taipei-2025.jpg" alt="Poster, Pullis — Solo Exhibition at Ohashicho, Taipei, 2025–26" loading="lazy"></a>
       <div>
-        <p class="meta muted" id="recent" style="margin:0">Solo exhibition</p>
-        <h3>Pullis — Solo Exhibition</h3>
-        <p>大橋町 Ohashicho, Taipei · 8 November 2025 – 4 January 2026</p>
-        <p class="measure">Nine paintings, limited editions and the first drawings on paper. Major works are now on permanent display at Ohashicho and at Infinito Cucina, Taipei.</p>
-        <a class="more" style="margin-top:8px" href="exhibitions.html#taipei-2025">View exhibition →</a>
+        <p class="meta muted" id="on-view" style="margin:0">On permanent view</p>
+        <h3>大橋町 Ohashicho, Taipei</h3>
+        <p class="measure">Major works by Pullis are on permanent display at Ohashicho, a select shop for trend pieces and vintage finds in the old Dadaocheng neighbourhood, where his solo exhibition ran from November 2025 to January 2026.</p>
+        <p class="meta">No. 172, Anxi Street, Datong District, Taipei<br><a href="https://www.google.com/maps/search/?api=1&query=Ohashicho%2C%20No.%20172%2C%20Anxi%20Street%2C%20Datong%20District%2C%20Taipei" target="_blank" rel="noopener">Open in Google Maps →</a></p>
+        <p class="meta muted" style="margin-top:1.6em">Also on view in Taipei: <a href="https://www.google.com/maps/search/?api=1&query=Infinito%20Cucina%2C%20No.%20138-3%2C%20Section%204%2C%20Civic%20Boulevard%2C%20Da'an%20District%2C%20Taipei" target="_blank" rel="noopener">Infinito Cucina</a>, four works.</p>
+        <a class="more" style="margin-top:8px" href="exhibitions.html">All exhibitions →</a>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="editions">
+  <!-- The whole catalogue, as a grid: it comes from WORKS in works.js. -->
+  <section class="home-works" id="catalogue" aria-labelledby="catalogue-title" style="padding-top:var(--section)">
+    <h2 id="catalogue-title">Works</h2>
+    <div class="grid four" data-render="selected" data-count="all"></div>
+  </section>
+
+  <section class="section" aria-labelledby="collect">
     <div class="editions-band">
       <div>
-        <h2 id="editions" style="margin-bottom:12px">Editions</h2>
-        <p class="measure">Selected works as limited prints, in editions of two.</p>
-        <a class="more" style="margin-top:8px" href="editions.html">View editions →</a>
+        <h2 id="collect" style="margin-bottom:12px">Collect</h2>
+        <p class="measure">Paintings and limited prints are available directly from the artist.</p>
+        <a class="more" style="margin-top:8px" href="collect.html">How to collect a work →</a>
       </div>
       <div class="row" data-render="editions-band"></div>
     </div>

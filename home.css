@@ -97,6 +97,9 @@
 }
 @media (max-width: 420px) { .table-hint { display: none; } .table-bar { justify-content: flex-end; } }
 
+/* "All works ↓" glides down to the catalogue */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
 @media (prefers-reduced-motion: reduce) {
   .piece { transition: none; }
   .piece.in img { animation: none; }

@@ -94,16 +94,22 @@
 
   const fill = (el, html, emptyText) => { el.innerHTML = html || `<p class="empty">${esc(emptyText)}</p>`; };
 
-  /* ---------- Homepage: selected works first, then the rest, 12 in all ---------- */
+  /* ---------- Homepage catalogue: selected works first, then the rest
+     (data-count="all" shows every work, a number shows that many) ---------- */
   const selEl = $('[data-render="selected"]');
   if (selEl) {
-    const picks = [...WORKS.filter((w) => w.selected), ...WORKS.filter((w) => !w.selected)].slice(0, 12);
+    const all = [...WORKS.filter((w) => w.selected), ...WORKS.filter((w) => !w.selected)];
+    const picks = selEl.dataset.count === "all" ? all : all.slice(0, +selEl.dataset.count || 12);
     fill(selEl, picks.map(card).join(""), "Selected works will appear here.");
   }
 
+  /* Homepage "Collect" band: available paintings first, then editions */
   const bandEl = $('[data-render="editions-band"]');
-  if (bandEl) bandEl.innerHTML = EDITIONS.slice(0, 3).map((e) =>
-    `<a href="editions.html"><img src="${esc(thumb(e.image))}" data-full="${esc(e.image)}" alt="${esc(e.title + " — limited edition print")}" loading="lazy"></a>`).join("");
+  if (bandEl) bandEl.innerHTML = [
+    ...WORKS.filter((w) => w.status === "available").map((w) => ({ title: w.title, image: w.image, href: "collect.html" })),
+    ...EDITIONS.map((e) => ({ title: e.title + " — limited edition print", image: e.image, href: "collect.html#editions" })),
+  ].slice(0, 3).map((x) =>
+    `<a href="${x.href}"><img src="${esc(thumb(x.image))}" data-full="${esc(x.image)}" alt="${esc(x.title)}" loading="lazy"></a>`).join("");
 
   /* ---------- Works page: filters and grid / index views ---------- */
   const worksEl = $('[data-render="works"]');
@@ -130,7 +136,9 @@
     draw();
   }
 
-  /* ---------- Editions page ---------- */
+  /* ---------- Collect page: available paintings and editions ---------- */
+  const avEl = $('[data-render="available"]');
+  if (avEl) fill(avEl, WORKS.filter((w) => w.status === "available").map(card).join(""), "All paintings are in collections at the moment. Write to hear about new work.");
   const edEl = $('[data-render="editions"]');
   if (edEl) fill(edEl, EDITIONS.map(editionCard).join(""), "Editions will appear here.");
 

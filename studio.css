@@ -41,6 +41,8 @@
 .os-name { color: var(--muted); }
 .os-hint { flex: 1; text-align: center; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
 .os-clock { font-variant-numeric: tabular-nums; }
+.os-tidy { font: inherit; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; }
+.os-tidy:hover { color: var(--ink); }
 @media (max-width: 560px) { .os-name, .os-hint { display: none; } .os-bar { justify-content: space-between; } }
 
 /* ---------- the desktop ---------- */

@@ -9,22 +9,23 @@
   "use strict";
 
   /* ---------- The desktop icons ----------
-     x, y: where the icon sits, as a share of the screen (0 = left/top, 1 = right/bottom).
+     They start neatly in a grid, in this order (the Trash sits in the bottom-right corner).
+     Visitors can then drag them anywhere, like on a real desktop; "Tidy up" puts them back.
      art:  leave "" to use the drawn icon, or put the file name of your own
            artwork (for example "icon-paintings.png", uploaded next to this file). */
   const DESKTOP = [
-    { id: "portfolio",   label: "Portfolio",   x: 0.10, y: 0.16, art: "" },
-    { id: "paintings",   label: "Paintings",   x: 0.24, y: 0.30, art: "" },
-    { id: "prints",      label: "Prints",      x: 0.09, y: 0.46, art: "" },
-    { id: "archive",     label: "Archive",     x: 0.22, y: 0.64, art: "" },
-    { id: "browser",     label: "Browser",     x: 0.09, y: 0.82, art: "" },
-    { id: "about",       label: "About me.txt", x: 0.43, y: 0.13, art: "" },
-    { id: "exhibitions", label: "Exhibitions", x: 0.74, y: 0.15, art: "" },
-    { id: "cv",          label: "CV.pdf",      x: 0.89, y: 0.27, art: "" },
-    { id: "journal",     label: "Journal.txt", x: 0.70, y: 0.42, art: "" },
-    { id: "collect",     label: "How to collect.txt", x: 0.86, y: 0.56, art: "" },
-    { id: "contact",     label: "Contact.txt", x: 0.66, y: 0.74, art: "" },
-    { id: "trash",       label: "Trash",       x: 0.92, y: 0.85, art: "" },
+    { id: "portfolio",   label: "Portfolio",          art: "" },
+    { id: "paintings",   label: "Paintings",          art: "" },
+    { id: "prints",      label: "Prints",             art: "" },
+    { id: "exhibitions", label: "Exhibitions",        art: "" },
+    { id: "archive",     label: "Archive",            art: "" },
+    { id: "about",       label: "About me.txt",       art: "" },
+    { id: "cv",          label: "CV.pdf",             art: "" },
+    { id: "journal",     label: "Journal.txt",        art: "" },
+    { id: "collect",     label: "How to collect.txt", art: "" },
+    { id: "contact",     label: "Contact.txt",        art: "" },
+    { id: "browser",     label: "Browser",            art: "" },
+    { id: "trash",       label: "Trash",              art: "" },
   ];
 
   /* What the trash says when someone drops an icon in it */
@@ -119,22 +120,33 @@
   const winLayer = document.createElement("div");
   desk.appendChild(winLayer);
 
-  const KEY = "pullis.studio.icons." + (narrow() ? "narrow" : "wide");
+  const KEY = "pullis.studio.icons.v2." + (narrow() ? "narrow" : "wide");
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { saved = {}; }
   const savePositions = () => {
     const out = {};
-    icons.forEach((ic) => { out[ic.id] = [ic.fx, ic.fy]; });
+    icons.forEach((ic) => { if (ic.moved) out[ic.id] = [ic.fx, ic.fy]; });
     try { localStorage.setItem(KEY, JSON.stringify(out)); } catch (e) { /* private mode */ }
   };
 
-  // on phones the icons sit in a loose grid of three columns, the trash last
-  const phoneSpot = (i, n) => {
-    const cols = 3, col = i % cols, row = Math.floor(i / cols), rows = Math.ceil(n / cols);
-    return [(col + 0.5) / cols + rand(-0.03, 0.03), 0.1 + (row / Math.max(1, rows - 1)) * 0.74 + rand(-0.015, 0.015)];
+  /* The grid: on a computer, columns from the top left; on a phone, rows of four.
+     Returns the centre of grid cell number i as a share of the desk. */
+  const gridSpot = (i) => {
+    const W = desk.clientWidth, H = desk.clientHeight;
+    if (narrow()) {
+      const cols = 4, cw = W / cols, ch = 118;
+      return [((i % cols) + 0.5) * cw / W, (16 + Math.floor(i / cols) * ch + ch / 2) / H];
+    }
+    const cw = 112, ch = 116, top = 18, left = 18;
+    const perCol = Math.max(1, Math.floor((H - top * 2) / ch));
+    return [(left + Math.floor(i / perCol) * cw + cw / 2) / W, (top + (i % perCol) * ch + ch / 2) / H];
+  };
+  const cornerSpot = () => {
+    const W = desk.clientWidth, H = desk.clientHeight;
+    return narrow() ? [(W - W / 8) / W, (H - 70) / H] : [(W - 18 - 56) / W, (H - 18 - 58) / H];
   };
 
-  const icons = DESKTOP.map((d, i) => {
+  const icons = DESKTOP.map((d) => {
     const el = document.createElement("button");
     el.type = "button";
     el.className = "ico";
@@ -142,10 +154,19 @@
     el.setAttribute("aria-label", d.label);
     el.innerHTML = `<span class="ico-art">${artFor(d)}</span><span class="ico-label">${esc(d.label)}</span>`;
     layer.appendChild(el);
-    const [fx, fy] = saved[d.id] || (narrow() ? phoneSpot(i, DESKTOP.length) : [d.x, d.y]);
-    return { ...d, el, fx, fy };
+    const mine = saved[d.id];
+    return { ...d, el, fx: mine ? mine[0] : 0, fy: mine ? mine[1] : 0, moved: !!mine };
   });
   const trash = icons.find((i) => i.id === "trash");
+
+  // icons nobody has moved stay in the grid, also when the window changes size
+  const toGrid = () => {
+    let n = 0;
+    icons.forEach((ic) => {
+      if (ic.moved) return;
+      [ic.fx, ic.fy] = ic === trash ? cornerSpot() : gridSpot(n++);
+    });
+  };
 
   /* A new little picture in every folder each time the studio opens,
      also when coming back with the browser's Back button */
@@ -163,9 +184,18 @@
     ic.el.style.left = x + "px";
     ic.el.style.top = y + "px";
   };
-  const placeAll = () => icons.forEach(place);
+  const placeAll = () => { toGrid(); icons.forEach(place); };
   placeAll();
   window.addEventListener("resize", placeAll);
+
+  /* "Tidy up" in the top bar puts every icon back in the grid */
+  const tidy = document.querySelector("[data-tidy]");
+  if (tidy) tidy.addEventListener("click", () => {
+    icons.forEach((ic) => { ic.moved = false; ic.el.classList.add("returning"); });
+    placeAll();
+    savePositions();
+    setTimeout(() => icons.forEach((ic) => ic.el.classList.remove("returning")), 600);
+  });
 
   /* ---------- Selecting, dragging, opening ---------- */
   const select = (list) => icons.forEach((ic) => ic.el.classList.toggle("sel", list.includes(ic)));
@@ -205,6 +235,7 @@
       if (wasDrag) {
         if (e.type === "pointerup" && overTrash(ic)) { intoTrash(ic); return; }
         const W = desk.clientWidth, H = desk.clientHeight;
+        ic.moved = true;
         ic.fx = (el.offsetLeft + el.offsetWidth / 2) / W;
         ic.fy = (el.offsetTop + el.offsetHeight / 2) / H;
         savePositions();

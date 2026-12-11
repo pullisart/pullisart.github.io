@@ -27,28 +27,28 @@
   setHeader();
   window.addEventListener("resize", setHeader);
 
-  /* ---------- Desktop picture: a different work on every visit ---------- */
-  const wall = desk.querySelector("[data-wallpaper]");
-  if (wall && WORKS.length) {
-    const w = WORKS[Math.floor(Math.random() * WORKS.length)];
-    wall.innerHTML = `<img src="${esc(w.image)}" alt="" decoding="async">`;
-    const im = wall.querySelector("img");
-    const on = () => im.classList.add("in");
-    if (im.complete && im.naturalWidth) on(); else im.addEventListener("load", on, { once: true });
-  }
-
   /* ---------- Icons ---------- */
-  const FOLDER = `<svg viewBox="0 0 64 56" aria-hidden="true"><path d="M2 8a4 4 0 0 1 4-4h16l5 5h31a4 4 0 0 1 4 4v3H2z" fill="#9e9a92"/><rect x="2" y="13" width="60" height="41" rx="4" fill="#c9c5bc"/></svg>`;
-  const DOC = `<svg viewBox="0 0 64 56" aria-hidden="true"><path d="M16 1h22l12 12v41a1 1 0 0 1-1 1H16a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="#ebe8e1"/><path d="M38 1v11a1 1 0 0 0 1 1h11" fill="#c9c5bc"/><path d="M21 24h22M21 30h22M21 36h22M21 42h14" stroke="#8b8d94" stroke-width="2"/></svg>`;
+  const FOLDER = `<svg viewBox="0 0 64 56" aria-hidden="true"><path d="M2 8a4 4 0 0 1 4-4h16l5 5h31a4 4 0 0 1 4 4v3H2z" fill="var(--folder-back, #9e9a92)"/><rect x="2" y="13" width="60" height="41" rx="4" fill="var(--folder-front, #c9c5bc)"/></svg>`;
+  const DOC = `<svg viewBox="0 0 64 56" aria-hidden="true"><path d="M16 1h22l12 12v41a1 1 0 0 1-1 1H16a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="var(--doc, #ebe8e1)" stroke="var(--doc-line, #c9c5bc)"/><path d="M38 1v11a1 1 0 0 0 1 1h11" fill="var(--doc-line, #c9c5bc)"/><path d="M21 24h22M21 30h22M21 36h22M21 42h14" stroke="var(--doc-line, #8b8d94)" stroke-width="2"/></svg>`;
   const byCat = (c) => WORKS.filter((w) => w.category === c);
-  const pickPeek = (list) => { const sel = list.filter((w) => w.selected); return (sel[0] || list[0] || {}).image; };
+  /* The little picture on each folder is picked at random from what the folder holds */
+  const any = (list) => list[Math.floor(Math.random() * list.length)];
+  const posters = SHOWS.filter((s) => s.poster).map((s) => s.poster);
+  const POOLS = {
+    paintings: byCat("painting").map((w) => w.image),
+    paper: byCat("paper").map((w) => w.image),
+    digital: byCat("digital").map((w) => w.image),
+    editions: EDITIONS.map((e) => e.image).filter(Boolean),
+    exhibitions: posters,
+  };
+  const pickPeek = (id) => any(POOLS[id] || []);
 
   const ICONS = [
-    { id: "paintings", label: "Paintings", kind: "folder", peek: pickPeek(byCat("painting")), open: () => folder("paintings", "Paintings", byCat("painting")) },
-    { id: "paper", label: "Works on paper", kind: "folder", open: () => folder("paper", "Works on paper", byCat("paper")) },
-    { id: "digital", label: "Digital works", kind: "folder", peek: pickPeek(byCat("digital")), open: () => folder("digital", "Digital works", byCat("digital")) },
-    { id: "editions", label: "Editions", kind: "folder", peek: (EDITIONS[0] || {}).image, open: () => editionsFolder() },
-    { id: "exhibitions", label: "Exhibitions", kind: "folder", peek: (SHOWS.find((s) => s.poster) || {}).poster, open: () => showsFolder() },
+    { id: "paintings", label: "Paintings", kind: "folder", peek: pickPeek("paintings"), open: () => folder("paintings", "Paintings", byCat("painting")) },
+    { id: "paper", label: "Works on paper", kind: "folder", peek: pickPeek("paper"), open: () => folder("paper", "Works on paper", byCat("paper")) },
+    { id: "digital", label: "Digital works", kind: "folder", peek: pickPeek("digital"), open: () => folder("digital", "Digital works", byCat("digital")) },
+    { id: "editions", label: "Editions", kind: "folder", peek: pickPeek("editions"), open: () => editionsFolder() },
+    { id: "exhibitions", label: "Exhibitions", kind: "folder", peek: pickPeek("exhibitions"), open: () => showsFolder() },
     { id: "about", label: "About me.txt", kind: "doc", open: () => aboutDoc() },
     { id: "collect", label: "How to collect.txt", kind: "doc", open: () => collectDoc() },
     { id: "contact", label: "Contact.txt", kind: "doc", open: () => contactDoc() },
@@ -58,6 +58,28 @@
   iconsEl.innerHTML = ICONS.map((ic) => `<li><button type="button" class="icon" data-icon="${ic.id}">
       <span class="icon-art">${ic.kind === "doc" ? DOC : FOLDER}${ic.peek ? `<img class="icon-peek" src="${esc(thumb(ic.peek))}" alt="" loading="lazy">` : ""}${ic.kind === "folder" && ic.peek ? `<svg viewBox="0 0 64 56" aria-hidden="true" class="icon-front"><rect x="2" y="21" width="60" height="33" rx="4" fill="#c9c5bc"/></svg>` : ""}</span>
       <span class="icon-label">${esc(ic.label)}</span></button></li>`).join("");
+  /* ...and keeps changing, now and then, among the same group */
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    iconsEl.querySelectorAll("[data-icon]").forEach((btn) => {
+      const pool = POOLS[btn.dataset.icon] || [];
+      const im = btn.querySelector(".icon-peek");
+      if (!im || pool.length < 2) return;
+      let current = pool.find((src) => im.src.endsWith(thumb(src)));
+      const change = () => {
+        let next = any(pool);
+        if (next === current) next = pool[(pool.indexOf(next) + 1) % pool.length];
+        const pre = new Image();
+        pre.onload = () => {
+          im.classList.add("swap");
+          setTimeout(() => { im.src = pre.src; current = next; im.classList.remove("swap"); }, 350);
+        };
+        pre.src = thumb(next);
+        setTimeout(change, 3200 + Math.random() * 4200);
+      };
+      setTimeout(change, 2000 + Math.random() * 4000);
+    });
+  }
+
   iconsEl.addEventListener("click", (e) => {
     const b = e.target.closest("[data-icon]");
     if (!b) return;

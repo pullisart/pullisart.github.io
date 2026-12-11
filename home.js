@@ -269,10 +269,12 @@
 
   el.innerHTML = DECKS.map((d) => {
     const list = WORKS.filter((w) => w.category === d.cat);
-    const four = [...shuffled(list.filter((w) => w.selected)), ...shuffled(list.filter((w) => !w.selected))].slice(0, 4).reverse();
+    const four = shuffled(list).slice(0, 4);                      // four works at random, new on every visit
+    const jit = (v, n) => (v + (Math.random() * 2 - 1) * n).toFixed(1);  // and each card lies a little differently
     const sheets = [0, 1, 2, 3].map((i) => {
       const w = four[i - (4 - four.length)];
-      const [r, x, y] = REST[i], [fr, fx, fy] = FAN[i];
+      const [r, x, y] = [jit(REST[i][0], 3), jit(REST[i][1], 4), jit(REST[i][2], 4)];
+      const [fr, fx, fy] = [jit(FAN[i][0], 3), jit(FAN[i][1], 6), jit(FAN[i][2], 4)];
       const style = `--r:${r}deg;--x:${x}px;--y:${y}px;--fr:${fr}deg;--fx:${fx}px;--fy:${fy}px;z-index:${i + 1}`;
       return w
         ? `<img class="sheet" src="${esc(thumb(w.image))}" data-full="${esc(w.image)}" alt="" loading="lazy" decoding="async" style="${style}">`

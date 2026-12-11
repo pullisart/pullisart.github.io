@@ -16,10 +16,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=202612120354">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Pullis","jobTitle":"Artist","url":"https://www.pullisart.com/","sameAs":["https://instagram.com/pullis.art","https://twitter.com/PullisArt"]}</script>
-<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="home.css?v=202612120354">
 </head>
 <body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -55,6 +55,13 @@
     <a class="meta" href="about.html">About the practice →</a>
   </section>
 
+  <!-- The three kinds of work as decks of cards (see home.js): each opens the catalogue on that kind. -->
+  <section class="home-works" id="catalogue" aria-labelledby="catalogue-title" style="padding-top:var(--section)">
+    <h2 id="catalogue-title">Works</h2>
+    <div class="decks" data-render="decks"></div>
+    <a class="more" href="works.html">All works →</a>
+  </section>
+
   <section class="section" aria-labelledby="on-view">
     <div class="split">
       <a href="exhibitions.html#taipei-2025" class="split-poster"><img src="t-poster-taipei-2025.jpg" data-full="poster-taipei-2025.jpg" alt="Poster, Pullis — Solo Exhibition at Ohashicho, Taipei, 2025–26" loading="lazy"></a>
@@ -67,13 +74,6 @@
         <a class="more" style="margin-top:8px" href="exhibitions.html">All exhibitions →</a>
       </div>
     </div>
-  </section>
-
-  <!-- The three kinds of work as decks of cards (see home.js): each opens the catalogue on that kind. -->
-  <section class="home-works" id="catalogue" aria-labelledby="catalogue-title" style="padding-top:var(--section)">
-    <h2 id="catalogue-title">Works</h2>
-    <div class="decks" data-render="decks"></div>
-    <a class="more" href="works.html">All works →</a>
   </section>
 
   <section class="section" aria-labelledby="collect">
@@ -96,8 +96,8 @@
   </div>
   <p class="meta muted" style="margin:0">© <span data-site="year">2026</span> PULLISART. All images © Pullis.</p>
 </footer>
-<script src="works.js"></script>
-<script src="main.js"></script>
-<script src="home.js"></script>
+<script src="works.js?v=202612120354"></script>
+<script src="main.js?v=202612120354"></script>
+<script src="home.js?v=202612120354"></script>
 </body>
 </html>

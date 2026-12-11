@@ -264,8 +264,8 @@
     { cat: "digital", hash: "digital", name: "Digital works", soon: "Coming soon" },
   ];
   // resting angle and offset of the four cards, and where they go when the deck fans out
-  const REST = [[-7, -5, 6], [4, 4, 2], [-2, -2, -2], [3, 2, -5]];
-  const FAN = [[-15, -58, 10], [-5, -20, -2], [5, 20, -2], [15, 58, 10]];
+  const REST = [[-10, -24, 8], [-4, -8, 2], [3, 8, 0], [9, 22, 6]];       // already a small fan
+  const FAN = [[-17, -66, 14], [-6, -22, 0], [6, 22, 0], [17, 66, 14]];   // wide open on hover
 
   el.innerHTML = DECKS.map((d) => {
     const list = WORKS.filter((w) => w.category === d.cat);
@@ -277,7 +277,7 @@
       const [fr, fx, fy] = [jit(FAN[i][0], 3), jit(FAN[i][1], 6), jit(FAN[i][2], 4)];
       const style = `--r:${r}deg;--x:${x}px;--y:${y}px;--fr:${fr}deg;--fx:${fx}px;--fy:${fy}px;z-index:${i + 1}`;
       return w
-        ? `<img class="sheet" src="${esc(thumb(w.image))}" data-full="${esc(w.image)}" alt="" loading="lazy" decoding="async" style="${style}">`
+        ? `<span class="sheet" style="${style}"><img src="${esc(thumb(w.image))}" data-full="${esc(w.image)}" alt="" decoding="async"></span>`
         : `<span class="sheet blank" style="${style}"></span>`;
     }).join("");
     const label = list.length ? list.length + (list.length === 1 ? " work" : " works") : d.soon;
@@ -286,6 +286,11 @@
       <span class="deck-label"><span class="t">${esc(d.name)}</span><span class="meta muted">${esc(label)}</span></span>
     </a>`;
   }).join("");
+  // phones have no hover: the decks open by themselves when they come into view
+  if (window.matchMedia("(hover: none)").matches && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => en.target.classList.toggle("fan", en.isIntersecting)), { threshold: 0.6 });
+    el.querySelectorAll(".deck").forEach((d) => io.observe(d));
+  }
   el.addEventListener("error", (e) => {
     const i = e.target;
     if (i.tagName === "IMG" && i.dataset.full && !i.dataset.fell) { i.dataset.fell = "1"; i.src = i.dataset.full; }

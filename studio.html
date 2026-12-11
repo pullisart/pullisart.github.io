@@ -3,51 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#ffffff">
-<title>Studio — Explore the Work of Pullis</title>
-<meta name="description" content="Step into the digital studio of Pullis: open folders of paintings, works on paper, digital works, editions and exhibitions on a desktop you can explore.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Studio — The Digital Atelier of Pullis</title>
+<meta name="description" content="Step into the digital studio of Pullis: a black desktop with the artist's stickman, icons to drag, windows to open, a browser to search every work, and a trash bin that never deletes anything.">
 <link rel="canonical" href="https://www.pullisart.com/studio.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Studio — Explore the Work of Pullis">
-<meta property="og:description" content="Step into the digital studio of Pullis: open folders of paintings, works on paper, digital works, editions and exhibitions on a desktop you can explore.">
+<meta property="og:title" content="Studio — The Digital Atelier of Pullis">
+<meta property="og:description" content="Step into the digital studio of Pullis: a black desktop with the artist's stickman, icons to drag, windows to open, a browser to search every work, and a trash bin that never deletes anything.">
 <meta property="og:url" content="https://www.pullisart.com/studio.html">
 <meta property="og:image" content="https://www.pullisart.com/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=202612120354">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
-<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="studio.css?v=202612120354">
 </head>
 <body data-page="studio" class="studio-page">
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="brand">
-    <a class="wordmark" href="index.html" aria-label="PULLISART, home">PULLIS<span>·</span>ART</a>
-    <span class="clock meta" data-site="clock" aria-hidden="true"></span>
-  </div>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav class="nav" id="nav" aria-label="Main">
-    <a href="works.html" data-nav="works">Works</a>
-    <a href="collect.html" data-nav="collect">Collect</a>
-    <a href="exhibitions.html" data-nav="exhibitions">Exhibitions</a>
-    <a href="studio.html" data-nav="studio">Studio</a>
-    <a href="about.html" data-nav="about">About</a>
-    <a href="contact.html" data-nav="contact">Contact</a>
-  </nav>
-</header>
-
-<main id="main" class="desk" data-desk aria-label="The studio of Pullis: a desktop with folders and documents">
-  <div class="desk-wallpaper"><img src="pullis-symbol.svg" alt=""></div>
-  <!-- The icons and windows are built by studio.js from works.js. -->
-  <ul class="desk-icons" data-render="desk-icons"></ul>
-  <div data-windows></div>
-  <p class="desk-status meta"><span>PULLISART Studio</span><span data-desk-date></span><span><a href="mailto:pullisart@gmail.com">Email</a> · <a href="https://instagram.com/pullis.art" target="_blank" rel="noopener">Instagram</a></span></p>
-  <noscript><p class="wrap">The studio needs JavaScript. <a href="works.html">See all works →</a></p></noscript>
+<div class="os-bar">
+  <a class="os-home" href="index.html" aria-label="Back to the PULLISART website">PULLIS·ART</a>
+  <span class="os-name">Studio</span>
+  <span class="os-hint" data-hint></span>
+  <span class="os-clock" data-clock></span>
+</div>
+<main id="main" class="os-desk" data-desk aria-label="The studio of Pullis: a desktop with icons to open">
+  <img class="os-wall" src="pullis-symbol.svg" alt="">
+  <!-- The icons and windows are built by studio.js (the list of icons is at the top of that file). -->
+  <noscript><p style="padding:24px">The studio needs JavaScript. <a href="works.html">See all works →</a></p></noscript>
 </main>
-<script src="works.js"></script>
-<script src="main.js"></script>
-<script src="studio.js"></script>
+<script src="works.js?v=202612120354"></script>
+<script src="main.js?v=202612120354"></script>
+<script src="studio.js?v=202612120354"></script>
 </body>
 </html>

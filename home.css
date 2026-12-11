@@ -97,6 +97,33 @@
 }
 @media (max-width: 420px) { .table-hint { display: none; } .table-bar { justify-content: flex-end; } }
 
+/* ---------- The three kinds of work, as decks of cards ---------- */
+.decks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 72px); }
+@media (max-width: 760px) { .decks { grid-template-columns: minmax(0, 1fr); gap: 48px; } }
+.deck { display: block; color: inherit; }
+.deck:hover { text-decoration: none; }
+.deck-stack { position: relative; display: block; max-width: 360px; aspect-ratio: 1 / 1.05; margin: 0 auto; }
+.sheet {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 58%;
+  aspect-ratio: 1414 / 2000;
+  object-fit: cover;
+  translate: -50% -50%;
+  transform: translate(var(--x), var(--y)) rotate(var(--r));
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1);
+  background: var(--placeholder);
+  box-shadow: 0 0 0 1px var(--frame), 0 10px 24px rgba(0, 0, 0, .38);
+}
+.sheet.blank { background: #e9e5dc; box-shadow: 0 0 0 1px rgba(0, 0, 0, .25), 0 10px 24px rgba(0, 0, 0, .38); }
+.deck:hover .sheet, .deck:focus-visible .sheet { transform: translate(var(--fx), var(--fy)) rotate(var(--fr)); }
+.deck:focus-visible { outline: none; }
+.deck:focus-visible .deck-label .t { text-decoration: underline; }
+.deck-label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; max-width: 360px; margin: 22px auto 0; }
+.deck-label .t { font-size: 18px; }
+.deck:hover .deck-label .t { text-decoration: underline; text-underline-offset: 4px; }
+
 /* "All works ↓" glides down to the catalogue */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 

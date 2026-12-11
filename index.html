@@ -33,6 +33,7 @@
     <a href="works.html" data-nav="works">Works</a>
     <a href="collect.html" data-nav="collect">Collect</a>
     <a href="exhibitions.html" data-nav="exhibitions">Exhibitions</a>
+    <a href="studio.html" data-nav="studio">Studio</a>
     <a href="about.html" data-nav="about">About</a>
     <a href="contact.html" data-nav="contact">Contact</a>
   </nav>
@@ -68,10 +69,11 @@
     </div>
   </section>
 
-  <!-- The whole catalogue, as a grid: it comes from WORKS in works.js. -->
+  <!-- The three kinds of work as decks of cards (see home.js): each opens the catalogue on that kind. -->
   <section class="home-works" id="catalogue" aria-labelledby="catalogue-title" style="padding-top:var(--section)">
     <h2 id="catalogue-title">Works</h2>
-    <div class="grid four" data-render="selected" data-count="all"></div>
+    <div class="decks" data-render="decks"></div>
+    <a class="more" href="works.html">All works →</a>
   </section>
 
   <section class="section" aria-labelledby="collect">

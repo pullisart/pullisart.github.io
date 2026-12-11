@@ -243,3 +243,49 @@
 
   deal();
 })();
+
+/* =========================================================
+   Homepage: the three kinds of work as decks of cards.
+   Four works lie on each deck; hovering fans them out, a click opens
+   the catalogue on that kind of work.
+   ========================================================= */
+(function () {
+  "use strict";
+  const el = document.querySelector('[data-render="decks"]');
+  if (!el) return;
+  const WORKS = (window.WORKS || []).filter((w) => w && w.id && w.image);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const thumb = (src) => (/\.jpe?g$/i.test(src || "") ? "t-" + src : src);
+  const shuffled = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  const DECKS = [
+    { cat: "painting", hash: "paintings", name: "Paintings", soon: "Coming soon" },
+    { cat: "paper", hash: "paper", name: "Works on paper", soon: "Coming soon" },
+    { cat: "digital", hash: "digital", name: "Digital works", soon: "Coming soon" },
+  ];
+  // resting angle and offset of the four cards, and where they go when the deck fans out
+  const REST = [[-7, -5, 6], [4, 4, 2], [-2, -2, -2], [3, 2, -5]];
+  const FAN = [[-15, -58, 10], [-5, -20, -2], [5, 20, -2], [15, 58, 10]];
+
+  el.innerHTML = DECKS.map((d) => {
+    const list = WORKS.filter((w) => w.category === d.cat);
+    const four = [...shuffled(list.filter((w) => w.selected)), ...shuffled(list.filter((w) => !w.selected))].slice(0, 4).reverse();
+    const sheets = [0, 1, 2, 3].map((i) => {
+      const w = four[i - (4 - four.length)];
+      const [r, x, y] = REST[i], [fr, fx, fy] = FAN[i];
+      const style = `--r:${r}deg;--x:${x}px;--y:${y}px;--fr:${fr}deg;--fx:${fx}px;--fy:${fy}px;z-index:${i + 1}`;
+      return w
+        ? `<img class="sheet" src="${esc(thumb(w.image))}" data-full="${esc(w.image)}" alt="" loading="lazy" decoding="async" style="${style}">`
+        : `<span class="sheet blank" style="${style}"></span>`;
+    }).join("");
+    const label = list.length ? list.length + (list.length === 1 ? " work" : " works") : d.soon;
+    return `<a class="deck" href="works.html#${d.hash}" aria-label="${esc(d.name + ", " + label)}">
+      <span class="deck-stack">${sheets}</span>
+      <span class="deck-label"><span class="t">${esc(d.name)}</span><span class="meta muted">${esc(label)}</span></span>
+    </a>`;
+  }).join("");
+  el.addEventListener("error", (e) => {
+    const i = e.target;
+    if (i.tagName === "IMG" && i.dataset.full && !i.dataset.fell) { i.dataset.fell = "1"; i.src = i.dataset.full; }
+  }, true);
+})();

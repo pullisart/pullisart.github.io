@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="style.css">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Pullis","jobTitle":"Artist","url":"https://www.pullisart.com/","sameAs":["https://instagram.com/pullis.art","https://twitter.com/PullisArt"]}</script>
+<link rel="stylesheet" href="home.css">
 </head>
 <body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -38,15 +39,19 @@
 </header>
 
 <main id="main">
+  <!-- The studio table: works picked at random from works.js on every visit (see home.js). -->
+  <section class="table" aria-label="Works by Pullis, spread out like prints on a table: drag them around, click one to open it">
+    <div class="table-surface" data-render="table"></div>
+    <noscript><p class="intro"><a href="works.html">See all works →</a></p></noscript>
+    <div class="table-bar meta">
+      <span class="table-hint"><span class="hint-mouse">Drag the works around · click one to open it</span><span class="hint-touch">Drag the works around · tap one to open it</span></span>
+      <span class="table-links"><button type="button" class="shuffle" data-shuffle>Shuffle</button><a href="works.html">All works →</a></span>
+    </div>
+  </section>
+
   <section class="intro">
     <h1 class="intro-line">Abstract works that begin with a small detail of everyday life and find their meaning in the making.</h1>
     <a class="meta" href="about.html">About the practice →</a>
-  </section>
-
-  <section class="home-works" aria-labelledby="selected">
-    <h2 id="selected">Selected works</h2>
-    <div class="grid four" data-render="selected"></div>
-    <a class="more" href="works.html">All works →</a>
   </section>
 
   <section class="section" aria-labelledby="recent">
@@ -84,5 +89,6 @@
 </footer>
 <script src="works.js"></script>
 <script src="main.js"></script>
+<script src="home.js"></script>
 </body>
 </html>

@@ -15,7 +15,8 @@ window.SITE = {
   email: "pullisart@gmail.com",          // the address shown on every page
   instagram: "https://instagram.com/pullis.art",
   x: "https://twitter.com/PullisArt",
-  hero: "azure"                          // id of the work shown first on the homepage
+  city: "Taipei",                       // shown with the local time in the header ("" to hide)
+  timeZone: "Asia/Taipei"
 };
 
 /* ---------------------------------------------------------------------
@@ -23,9 +24,11 @@ window.SITE = {
    category: "painting", "paper" or "digital"
    status:   "available" | "reserved" | "collection" | "nfs"
              (collection = "Private collection", nfs = "Not for sale")
-   selected: true  → also shown in "Selected works" on the homepage
-             (choose 3, 6 or 9 works so the rows of three stay complete)
-   image:    the main photograph (put the file in )
+   selected: true  → shown first on the homepage (12 works in all:
+             the selected ones, then the others in this order)
+   image:    the main photograph (upload the file next to this one).
+             A small copy named "t-" + file name makes grids load faster;
+             without it the site simply uses the full photo.
    more:     extra photographs: detail, installation, scale
    ------------------------------------------------------------------- */
 

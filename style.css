@@ -3,7 +3,7 @@
    VOICE   calm, precise, gallery-quiet: the paintings bring the colour
    IDEA    a printed exhibition catalogue: numbered works, museum labels
    PICTURE the artworks themselves, large, never cropped
-   COLOUR  warm paper white, near-black ink, one warm grey. No accent.
+   COLOUR  night: blue-graphite ground, warm light ink, one grey. No accent.
    TYPE    Instrument Sans for everything, DM Mono for labels and numbers
    LAYOUT  wide margins, one idea per screen, generous space between parts
 
@@ -24,13 +24,15 @@
 }
 
 :root {
-  color-scheme: light;
-  /* Colours */
-  --bg: #f6f4ef;          /* warm paper white — use #ffffff if works look dull */
-  --ink: #151515;         /* text */
-  --muted: #7a7873;       /* captions, dates, metadata */
-  --line: #dad7d0;        /* thin dividers */
-  --placeholder: #e7e3db; /* empty image boxes */
+  color-scheme: dark;
+  /* Colours (night) */
+  --bg: #0f1116;          /* blue-graphite night: lets black-ground works still show their edge */
+  --ink: #ebe8e1;         /* text: warm light grey, softer than pure white */
+  --muted: #8b8d94;       /* captions, dates, metadata */
+  --line: #262932;        /* thin dividers */
+  --placeholder: #1a1d24; /* empty image boxes */
+  --frame: rgba(255, 255, 255, .07); /* hairline around artworks */
+  --hover: rgba(255, 255, 255, .035);
 
   /* Type */
   --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
@@ -43,7 +45,7 @@
 
   /* Space */
   --page: clamp(18px, 4.5vw, 64px);       /* left and right page margin */
-  --section: clamp(96px, 13vw, 192px);    /* space between homepage sections */
+  --section: clamp(80px, 10vw, 152px);    /* space between homepage sections */
   --gap-x: clamp(20px, 4vw, 64px);        /* space between grid images, across */
   --gap-y: clamp(48px, 7vw, 104px);       /* space between grid rows */
   --measure: 40rem;                       /* max width of long text (≈ 640 px) */
@@ -54,7 +56,7 @@
 }
 
 * { box-sizing: border-box; min-width: 0; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; background: var(--bg); }
 body {
   margin: 0;
   background: var(--bg);
@@ -83,7 +85,10 @@ p { margin: 0 0 1em; }
   padding: 22px var(--page);
   background: var(--bg);
 }
+.brand { display: flex; align-items: baseline; gap: 18px; }
 .wordmark { font-weight: 600; font-size: 15px; letter-spacing: .06em; white-space: nowrap; }
+.clock { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .clock { display: none; } }
 .wordmark span { padding-inline: .12em; }
 .nav { display: flex; gap: clamp(16px, 2.2vw, 32px); font-size: 15px; }
 .nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
@@ -103,12 +108,15 @@ p { margin: 0 0 1em; }
 }
 
 /* ---------- Page titles ---------- */
-.page-head { padding: clamp(40px, 7vw, 104px) var(--page) clamp(40px, 6vw, 80px); }
+.page-head { padding: clamp(32px, 5vw, 80px) var(--page) clamp(32px, 4.5vw, 64px); }
 .page-head h1 { font-size: var(--title); font-weight: 500; line-height: 1.08; letter-spacing: -.015em; margin: 0 0 18px; text-wrap: balance; }
 .page-head p { max-width: var(--measure); margin: 0; color: var(--ink); }
 h2 { font-size: var(--small); font-weight: 500; margin: 0 0 28px; }
 
 /* ---------- Home ---------- */
+.intro { padding: clamp(28px, 5vw, 80px) var(--page) clamp(36px, 4.5vw, 72px); }
+.intro-line { font-size: clamp(22px, 2.7vw, 36px); font-weight: 400; line-height: 1.2; letter-spacing: -.012em; max-width: 25em; margin: 0 0 16px; text-wrap: balance; }
+.home-works { padding: 0 var(--page); }
 .hero { padding: clamp(8px, 2vw, 32px) var(--page) 0; display: grid; justify-items: center; }
 .hero a { display: block; }
 .hero img { max-height: min(78vh, 920px); width: auto; margin-inline: auto; }
@@ -128,11 +136,12 @@ h2 { font-size: var(--small); font-weight: 500; margin: 0 0 28px; }
   column-gap: var(--gap-x); row-gap: var(--gap-y);
   align-items: end;            /* captions line up along one baseline per row */
 }
-.grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(16px, 2.6vw, 44px); row-gap: clamp(36px, 4.6vw, 72px); }
+.grid.four .card .cap .t { font-size: 14px; }
 .card a { display: block; }
 .card a:hover { text-decoration: none; }
-.card img { width: 100%; transition: opacity .25s ease; }
-.card a:hover img { opacity: .88; }
+.card img { width: 100%; }
+.card a:hover img.in, .card a:hover img { opacity: .8; }
 .card .cap { margin-top: 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .card .cap .t { font-size: 15px; }
 .card .cap .s { white-space: nowrap; }
@@ -155,7 +164,7 @@ h2 { font-size: var(--small); font-weight: 500; margin: 0 0 28px; }
   display: grid; grid-template-columns: 6rem minmax(0, 2fr) 5rem minmax(0, 2fr) 8rem 9rem;
   gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline;
 }
-.index a:hover { text-decoration: none; background: rgba(0,0,0,.025); }
+.index a:hover { text-decoration: none; background: var(--hover); }
 .index .t, .index .md { font-size: 15px; }
 @media (max-width: 900px) {
   .index a { grid-template-columns: 5rem minmax(0, 1fr) auto; }
@@ -190,18 +199,31 @@ dialog.zoom {
   background: var(--bg); color: var(--ink);
 }
 dialog.zoom::backdrop { background: var(--bg); }
-dialog.zoom img { width: 100%; height: 100%; object-fit: contain; padding: clamp(16px, 4vw, 56px); cursor: zoom-out; }
-dialog.zoom .close { position: absolute; top: 18px; right: var(--page); font: inherit; font-size: 15px; background: var(--bg); border: 0; padding: 8px 0 8px 12px; cursor: pointer; color: inherit; }
+dialog.zoom[open] { animation: zoom-in .28s ease both; }
+@keyframes zoom-in { from { opacity: 0; } to { opacity: 1; } }
+dialog.zoom img { width: 100%; height: 100%; object-fit: contain; padding: clamp(56px, 6vw, 80px) clamp(16px, 7vw, 120px); cursor: zoom-out; transition: opacity .2s ease; }
+dialog.zoom img.swap { opacity: 0; }
+dialog.zoom button { font: inherit; font-size: 15px; background: none; border: 0; color: inherit; cursor: pointer; }
+dialog.zoom .close { position: absolute; top: 18px; right: var(--page); padding: 8px 0 8px 12px; }
+dialog.zoom .arrow { position: absolute; top: 50%; translate: 0 -50%; width: 56px; height: 96px; font-size: 28px; line-height: 1; color: var(--muted); }
+dialog.zoom .arrow:hover { color: var(--ink); }
+dialog.zoom .prev { left: max(4px, calc(var(--page) - 24px)); }
+dialog.zoom .next { right: max(4px, calc(var(--page) - 24px)); }
+dialog.zoom .bar { position: absolute; left: var(--page); right: var(--page); bottom: 20px; display: flex; justify-content: space-between; gap: 16px; color: var(--muted); pointer-events: none; }
+dialog.zoom.single .arrow, dialog.zoom.single .count { display: none; }
+@media (max-width: 560px) { dialog.zoom .arrow { display: none; } }
 
 /* ---------- Exhibition block and pages ---------- */
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px var(--gap-x); align-items: center; }
 .split h3 { font-size: clamp(22px, 2.4vw, 30px); font-weight: 500; line-height: 1.15; letter-spacing: -.01em; margin: 6px 0 10px; }
 @media (max-width: 760px) { .split { grid-template-columns: minmax(0, 1fr); } }
+.split-poster { justify-self: center; }
+.split-poster img { max-height: min(72vh, 680px); width: auto; box-shadow: 0 0 0 1px var(--frame); }
 
 .show-list { border-top: 1px solid var(--line); margin: 0; padding: 0; list-style: none; }
 .show-list li > a, .show-list li > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto 112px; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: start; }
 .show-list li > a > .meta:first-child, .show-list li > div > .meta:first-child { padding-top: 5px; }
-.show-list li a:hover { text-decoration: none; background: rgba(0,0,0,.025); }
+.show-list li a:hover { text-decoration: none; background: var(--hover); }
 @media (max-width: 560px) { .show-list li > a, .show-list li > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
 .show-list .t { font-size: 17px; }
 .on-view { margin-bottom: clamp(56px, 7vw, 96px); }
@@ -244,3 +266,21 @@ dialog.zoom .close { position: absolute; top: 18px; right: var(--page); font: in
 .poster-thumb img { height: 96px; width: auto; max-width: 112px; object-fit: contain; object-position: right top; }
 .show-poster { width: 100%; max-width: 280px; margin-top: 20px; cursor: zoom-in; }
 @media (max-width: 560px) { .poster-thumb { justify-self: start; margin-top: 10px; } .poster-thumb img { object-position: left top; } }
+
+/* ---------- Night details ---------- */
+/* a hairline frame, so works with a black ground keep their edge */
+.card img, .hero img, .work-image img, .work-more img, .editions-band img, .installs img { box-shadow: 0 0 0 1px var(--frame); }
+
+/* images fade in as they arrive (only when the script runs) */
+.fx .card img, .fx .editions-band img, .fx .poster-thumb img { opacity: 0; transition: opacity .45s ease; }
+.fx .card img.in, .fx .editions-band img.in, .fx .poster-thumb img.in { opacity: 1; }
+.fx .card a:hover img.in { opacity: .8; }
+
+/* soft cross-fade between pages, and artworks that glide from grid to page */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+  ::view-transition-group(art) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+}
+.work-image img { view-transition-name: art; }
+.site-header { view-transition-name: header; }

@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0f1116">
 <title>PULLISART — Abstract Art by Pullis</title>
 <meta name="description" content="Abstract paintings, digital works and limited editions by Pullis. Explore the catalogue, recent exhibitions and available works.">
 <link rel="canonical" href="https://www.pullisart.com/">
@@ -15,12 +17,16 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Pullis","jobTitle":"Artist","url":"https://www.pullisart.com/","sameAs":["https://instagram.com/pullis.art","https://twitter.com/PullisArt"]}</script>
 </head>
 <body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <a class="wordmark" href="index.html" aria-label="PULLISART, home">PULLIS<span>·</span>ART</a>
+  <div class="brand">
+    <a class="wordmark" href="index.html" aria-label="PULLISART, home">PULLIS<span>·</span>ART</a>
+    <span class="clock meta" data-site="clock" aria-hidden="true"></span>
+  </div>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="works.html" data-nav="works">Works</a>
@@ -32,22 +38,20 @@
 </header>
 
 <main id="main">
-  <figure class="hero" data-render="hero" style="margin:0"></figure>
-
-  <section class="statement">
-    <h1 class="big">Abstract works that begin with a small detail of everyday life and find their meaning in the making.</h1>
-    <a class="more" href="about.html">About the practice →</a>
+  <section class="intro">
+    <h1 class="intro-line">Abstract works that begin with a small detail of everyday life and find their meaning in the making.</h1>
+    <a class="meta" href="about.html">About the practice →</a>
   </section>
 
-  <section class="section" aria-labelledby="selected">
+  <section class="home-works" aria-labelledby="selected">
     <h2 id="selected">Selected works</h2>
-    <div class="grid" data-render="selected"></div>
+    <div class="grid four" data-render="selected"></div>
     <a class="more" href="works.html">All works →</a>
   </section>
 
   <section class="section" aria-labelledby="recent">
     <div class="split">
-      <a href="exhibitions.html#taipei-2025"><img src="taipei-2025-1.svg" alt="Installation view, Pullis — Solo Exhibition, Taipei, 2025–26" loading="lazy"></a>
+      <a href="exhibitions.html#taipei-2025" class="split-poster"><img src="t-poster-taipei-2025.jpg" data-full="poster-taipei-2025.jpg" alt="Poster, Pullis — Solo Exhibition, Taipei, 2025–26" loading="lazy"></a>
       <div>
         <p class="meta muted" id="recent" style="margin:0">Solo exhibition</p>
         <h3>Pullis — Solo Exhibition</h3>

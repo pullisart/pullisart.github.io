@@ -19,11 +19,32 @@
   const ref = (x) => x.title + (x.no ? " (" + x.no + ")" : "");
   const mailto = (subject) => "mailto:" + (SITE.email || "") + "?subject=" + encodeURIComponent(subject);
 
+  /* Small, light copies of the photos ("t-" + file name) are used in grids.
+     If a small copy is missing, the full photo is loaded instead. */
+  const thumb = (src) => (/\.jpe?g$/i.test(src || "") ? "t-" + src : src);
+  document.addEventListener("error", (e) => {
+    const i = e.target;
+    if (i.tagName === "IMG" && i.dataset.full && !i.dataset.fell) { i.dataset.fell = "1"; i.src = i.dataset.full; }
+  }, true);
+  /* Images fade in when they arrive */
+  document.documentElement.classList.add("fx");
+  document.addEventListener("load", (e) => { if (e.target.tagName === "IMG") e.target.classList.add("in"); }, true);
+  const reveal = () => requestAnimationFrame(() => $$("img").forEach((i) => { if (i.complete && i.naturalWidth) i.classList.add("in"); }));
+
   /* ---------- Site-wide details (email, social links, year) ---------- */
   $$('[data-site="email"]').forEach((a) => { a.href = "mailto:" + SITE.email; a.textContent = SITE.email; });
   $$('[data-site="instagram"]').forEach((a) => { a.href = SITE.instagram || "#"; });
   $$('[data-site="x"]').forEach((a) => { a.href = SITE.x || "#"; });
   $$('[data-site="year"]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+  /* Local time in the artist's city, in the header */
+  const clocks = $$('[data-site="clock"]');
+  if (clocks.length && SITE.city && SITE.timeZone) {
+    let fmt;
+    try { fmt = new Intl.DateTimeFormat("en-GB", { timeZone: SITE.timeZone, hour: "2-digit", minute: "2-digit", hour12: false }); } catch (err) { fmt = null; }
+    const tick = () => clocks.forEach((el) => { el.textContent = SITE.city + " " + fmt.format(new Date()); });
+    if (fmt) { tick(); setInterval(tick, 10000); }
+  }
 
   /* ---------- Navigation ---------- */
   const header = $(".site-header");
@@ -42,7 +63,7 @@
   const card = (w) => `
     <article class="card">
       <a href="${workUrl(w)}">
-        <img src="${esc(w.image)}" alt="${esc(altText(w))}" loading="lazy" decoding="async">
+        <img src="${esc(thumb(w.image))}" data-full="${esc(w.image)}" alt="${esc(altText(w))}" loading="lazy" decoding="async">
         <div class="cap">
           <span class="t">${esc(titleYear(w))}</span>
           ${w.status && w.status !== "available" ? `<span class="s meta muted">${esc(STATUS[w.status] || "")}</span>` : ""}
@@ -64,7 +85,7 @@
     const facts = [e.edition, e.available, e.price].filter(Boolean).join(" · ");
     return `
     <article class="card">
-      <img src="${esc(e.image)}" alt="${esc(e.title + " — limited edition print by " + (SITE.artist || "the artist"))}" loading="lazy" decoding="async" data-zoom="${esc(e.image)}" style="cursor:zoom-in">
+      <img src="${esc(thumb(e.image))}" data-full="${esc(e.image)}" alt="${esc(e.title + " — limited edition print by " + (SITE.artist || "the artist"))}" loading="lazy" decoding="async" data-zoom="${esc(e.image)}" style="cursor:zoom-in">
       <div class="cap"><span class="t">${esc(titleYear(e))}</span><span class="s meta muted">${esc(e.no)}</span></div>
       ${facts ? `<p class="meta muted" style="margin:4px 0 0">${esc(facts)}</p>` : ""}
       <a class="meta" href="${esc(mailto("Edition: " + ref(e)))}">Reserve this edition →</a>
@@ -73,23 +94,16 @@
 
   const fill = (el, html, emptyText) => { el.innerHTML = html || `<p class="empty">${esc(emptyText)}</p>`; };
 
-  /* ---------- Homepage ---------- */
-  const heroEl = $('[data-render="hero"]');
-  if (heroEl) {
-    const w = WORKS.find((x) => x.id === SITE.hero) || WORKS.find((x) => x.selected) || WORKS[0];
-    if (w) {
-      const caption = [titleYear(w), [w.medium, w.size].filter(Boolean).join(", ")].filter(Boolean).join(" — ");
-      heroEl.innerHTML = `
-        <a href="${workUrl(w)}"><img src="${esc(w.image)}" alt="${esc(altText(w))}" fetchpriority="high"></a>
-        <figcaption class="meta muted">${esc(caption)}</figcaption>`;
-    }
-  }
+  /* ---------- Homepage: selected works first, then the rest, 12 in all ---------- */
   const selEl = $('[data-render="selected"]');
-  if (selEl) fill(selEl, WORKS.filter((w) => w.selected).slice(0, 9).map(card).join(""), "Selected works will appear here.");
+  if (selEl) {
+    const picks = [...WORKS.filter((w) => w.selected), ...WORKS.filter((w) => !w.selected)].slice(0, 12);
+    fill(selEl, picks.map(card).join(""), "Selected works will appear here.");
+  }
 
   const bandEl = $('[data-render="editions-band"]');
   if (bandEl) bandEl.innerHTML = EDITIONS.slice(0, 3).map((e) =>
-    `<a href="editions.html"><img src="${esc(e.image)}" alt="${esc(e.title + " — limited edition print")}" loading="lazy"></a>`).join("");
+    `<a href="editions.html"><img src="${esc(thumb(e.image))}" data-full="${esc(e.image)}" alt="${esc(e.title + " — limited edition print")}" loading="lazy"></a>`).join("");
 
   /* ---------- Works page: filters and grid / index views ---------- */
   const worksEl = $('[data-render="works"]');
@@ -103,8 +117,9 @@
       const list = WORKS.filter(filters[f]);
       $$("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === f)));
       $$("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
-      worksEl.className = view === "grid" ? "grid" : "index";
+      worksEl.className = view === "grid" ? "grid four" : "index";
       fill(worksEl, list.map(view === "grid" ? card : indexRow).join(""), empty[f]);
+      reveal();
     };
     $$("[data-filter]").forEach((b) => b.addEventListener("click", () => {
       history.replaceState(null, "", b.dataset.filter ? "#" + b.dataset.filter : location.pathname + location.search);
@@ -132,7 +147,7 @@
     const inner = `<span class="meta">${esc(s.year)}</span>
       <span><span class="t">${esc(s.title)}</span><br><span class="meta muted">${esc([s.place, s.dates, s.kind].filter(Boolean).join(" \u00b7 "))}</span></span>
       <span class="muted">${esc(s.city)}</span>
-      ${s.poster ? `<span class="poster-thumb" data-zoom="${esc(s.poster)}" title="View poster"><img src="${esc(s.poster)}" alt="${esc("Poster: " + s.title)}" loading="lazy"></span>` : "<span></span>"}`;
+      ${s.poster ? `<span class="poster-thumb" data-zoom="${esc(s.poster)}" title="View poster"><img src="${esc(thumb(s.poster))}" data-full="${esc(s.poster)}" alt="${esc("Poster: " + s.title)}" loading="lazy"></span>` : "<span></span>"}`;
     return `<li>${s.link ? `<a href="${esc(s.link)}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
   }).join("");
   $$('[data-render="on-view"]').forEach((viewEl) => {
@@ -196,6 +211,23 @@
           <a href="${workUrl(next)}">${esc(next.title)} →</a>
         </nav>`;
 
+      /* Browse with the arrow keys, or swipe on the picture */
+      const go = (x) => { location.href = workUrl(x); };
+      document.addEventListener("keydown", (e) => {
+        if (e.altKey || e.metaKey || e.ctrlKey || $("dialog.zoom[open]") || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "")) return;
+        if (e.key === "ArrowRight") go(next);
+        if (e.key === "ArrowLeft") go(prev);
+      });
+      const pic = $(".work-image", workEl);
+      let sx = null, sy = 0;
+      pic?.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+      pic?.addEventListener("touchend", (e) => {
+        if (sx === null) return;
+        const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        sx = null;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? next : prev);
+      });
+
       document.title = `${titleYear(w)} — ${w.medium || "Artwork"} | ${SITE.artist || "Pullis"}`;
       const desc = `${titleYear(w)}${w.medium ? ", " + w.medium.toLowerCase() : ""}${w.size ? ", " + w.size : ""}, by ${SITE.artist}. ${status}.`;
       $('meta[name="description"]')?.setAttribute("content", desc);
@@ -210,25 +242,84 @@
     }
   }
 
-  /* ---------- Zoom view: click any image marked data-zoom ---------- */
+  /* ---------- Zoom view: click any image marked data-zoom ----------
+     Arrows, keyboard and swipe move to the next picture of the same group. */
   const dlg = document.createElement("dialog");
   dlg.className = "zoom";
-  dlg.innerHTML = `<button class="close" type="button">Close</button><img alt="">`;
+  dlg.innerHTML = `<button class="close" type="button">Close</button>
+    <button class="arrow prev" type="button" aria-label="Previous">‹</button>
+    <img alt="">
+    <button class="arrow next" type="button" aria-label="Next">›</button>
+    <div class="bar meta"><span class="cap"></span><span class="count"></span></div>`;
   document.body.appendChild(dlg);
-  const zImg = $("img", dlg);
-  let group = [], pos = 0;
-  const show = (n) => { pos = (n + group.length) % group.length; zImg.src = group[pos].dataset.zoom; zImg.alt = group[pos].querySelector("img")?.alt || group[pos].alt || ""; };
+  const zImg = $("img", dlg), zCap = $(".cap", dlg), zCount = $(".count", dlg);
+  let group = [], pos = 0, swiped = false;
+  const altOf = (t) => (t.querySelector?.("img") || t).alt || "";
+  const show = (n, animate) => {
+    pos = (n + group.length) % group.length;
+    const t = group[pos];
+    const set = () => {
+      zImg.src = t.dataset.zoom;
+      zImg.alt = altOf(t);
+      zCap.textContent = altOf(t).replace(/ by .*$/, "").replace(/ — limited edition print$/, "");
+      zCount.textContent = group.length > 1 ? `${pos + 1} / ${group.length}` : "";
+      [pos - 1, pos + 1].forEach((k) => { const g = group[(k + group.length) % group.length]; if (g) new Image().src = g.dataset.zoom; });
+    };
+    if (!animate) return set();
+    zImg.classList.add("swap");
+    setTimeout(() => { set(); (zImg.decode ? zImg.decode() : Promise.resolve()).catch(() => {}).then(() => zImg.classList.remove("swap")); }, 160);
+  };
   document.addEventListener("click", (e) => {
     const t = e.target.closest("[data-zoom]");
     if (!t || !dlg.showModal) return;
     e.preventDefault();
     group = $$("[data-zoom]", t.closest("[data-zoom-group]") || document);
+    dlg.classList.toggle("single", group.length < 2);
     show(group.indexOf(t));
     dlg.showModal();
   });
-  dlg.addEventListener("click", () => dlg.close());
-  dlg.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") show(pos + 1);
-    if (e.key === "ArrowLeft") show(pos - 1);
+  dlg.addEventListener("click", (e) => {
+    if (swiped) { swiped = false; return; }
+    if (e.target.closest(".prev")) return show(pos - 1, true);
+    if (e.target.closest(".next")) return show(pos + 1, true);
+    dlg.close();
   });
+  dlg.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") show(pos + 1, true);
+    if (e.key === "ArrowLeft") show(pos - 1, true);
+  });
+  let zx = null, zy = 0;
+  dlg.addEventListener("touchstart", (e) => { swiped = false; zx = e.touches[0].clientX; zy = e.touches[0].clientY; }, { passive: true });
+  dlg.addEventListener("touchend", (e) => {
+    if (zx === null) return;
+    const dx = e.changedTouches[0].clientX - zx, dy = e.changedTouches[0].clientY - zy;
+    zx = null;
+    if (group.length > 1 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { swiped = true; show(pos + (dx < 0 ? 1 : -1), true); }
+  });
+
+  /* ---------- Smooth page changes: the artwork glides from the grid to its page ---------- */
+  const clearArt = () => $$("img").forEach((i) => { if (i.style.viewTransitionName) i.style.viewTransitionName = ""; });
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="work.html"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    const im = a.querySelector("img");
+    if (!im || $(".work-image")) return;
+    clearArt();
+    im.style.viewTransitionName = "art";
+  });
+  window.addEventListener("pagereveal", (e) => {
+    if (!e.viewTransition || $(".work-image")) return;
+    const from = window.navigation?.activation?.from?.url;
+    if (!from) return;
+    const u = new URL(from);
+    if (!u.pathname.endsWith("work.html")) return;
+    const id = u.searchParams.get("id");
+    const a = $$('a[href^="work.html"]').find((x) => new URL(x.href).searchParams.get("id") === id);
+    const im = a?.querySelector("img");
+    clearArt();
+    if (im) { im.style.viewTransitionName = "art"; e.viewTransition.finished.finally(clearArt); }
+  });
+  window.addEventListener("pageshow", (e) => { if (e.persisted) setTimeout(clearArt, 600); });
+
+  reveal();
 }

@@ -48,7 +48,7 @@
   const SITE = window.SITE || {};
 
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const thumb = (src) => (/\.jpe?g$/i.test(src || "") ? "t-" + src : src);
+  const thumb = (src) => (/\.jpe?g$/i.test(src || "") ? "t-" + src.replace(/\.jpe?g$/i, ".webp") : src);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const rand = (a, b) => a + Math.random() * (b - a);
   const any = (list) => list[Math.floor(Math.random() * list.length)];

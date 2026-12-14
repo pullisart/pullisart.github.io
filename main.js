@@ -19,9 +19,11 @@
   const ref = (x) => x.title + (x.no ? " (" + x.no + ")" : "");
   const mailto = (subject) => "mailto:" + (SITE.email || "") + "?subject=" + encodeURIComponent(subject);
 
-  /* Small, light copies of the photos ("t-" + file name) are used in grids.
-     If a small copy is missing, the full photo is loaded instead. */
-  const thumb = (src) => (/\.jpe?g$/i.test(src || "") ? "t-" + src : src);
+  /* Small, light copies of the photos ("t-" + file name, as .webp) are used in grids.
+     If a small copy is missing, the full photo is loaded instead.
+     sizes.js holds their width and height, so each picture's space is kept before it arrives. */
+  const thumb = (src) => (/\.jpe?g$/i.test(src || "") ? "t-" + src.replace(/\.jpe?g$/i, ".webp") : src);
+  const dims = (src) => { const d = (window.SIZES || {})[src]; return d ? ` width="${d[0]}" height="${d[1]}"` : ""; };
   document.addEventListener("error", (e) => {
     const i = e.target;
     if (i.tagName === "IMG" && i.dataset.full && !i.dataset.fell) { i.dataset.fell = "1"; i.src = i.dataset.full; }
@@ -65,7 +67,7 @@
   const card = (w) => `
     <article class="card">
       <a href="${workUrl(w)}">
-        <img src="${esc(thumb(w.image))}" data-full="${esc(w.image)}" alt="${esc(altText(w))}" loading="lazy" decoding="async">
+        <img src="${esc(thumb(w.image))}" data-full="${esc(w.image)}"${dims(w.image)} alt="${esc(altText(w))}" loading="lazy" decoding="async">
         <div class="cap">
           <span class="t">${esc(titleYear(w))}</span>
           <span class="s meta muted">${esc(w.status && w.status !== "available" ? STATUS[w.status] || "" : (window.COLLECT || {}).price || "Price on request")}</span>
@@ -87,7 +89,7 @@
     const facts = [e.edition, e.available, e.price].filter(Boolean).join(" · ");
     return `
     <article class="card">
-      <img src="${esc(thumb(e.image))}" data-full="${esc(e.image)}" alt="${esc(e.title + " — limited edition print by " + (SITE.artist || "the artist"))}" loading="lazy" decoding="async" data-zoom="${esc(e.image)}" style="cursor:zoom-in">
+      <img src="${esc(thumb(e.image))}" data-full="${esc(e.image)}"${dims(e.image)} alt="${esc(e.title + " — limited edition print by " + (SITE.artist || "the artist"))}" loading="lazy" decoding="async" data-zoom="${esc(e.image)}" style="cursor:zoom-in">
       <div class="cap"><span class="t">${esc(titleYear(e))}</span><span class="s meta muted">${esc(e.no)}</span></div>
       ${facts ? `<p class="meta muted" style="margin:4px 0 0">${esc(facts)}</p>` : ""}
       <a class="meta" href="${esc(mailto("Edition: " + ref(e)))}">Reserve this edition →</a>
@@ -108,7 +110,7 @@
     return `
     <article class="card collect-card">
       <a href="${workUrl(w)}">
-        <img src="${esc(thumb(w.image))}" data-full="${esc(w.image)}" alt="${esc(altText(w))}" loading="lazy" decoding="async">
+        <img src="${esc(thumb(w.image))}" data-full="${esc(w.image)}"${dims(w.image)} alt="${esc(altText(w))}" loading="lazy" decoding="async">
         <div class="cap"><span class="t">${esc(titleYear(w))}</span></div>
       </a>
       ${!print && w.medium ? `<p class="meta muted sale" style="margin-bottom:0">${esc([w.medium, w.size].filter(Boolean).join(", "))}</p>` : ""}
@@ -134,7 +136,7 @@
     ...WORKS.filter((w) => w.category !== "digital" && forSale(w)).map((w) => ({ title: w.title, image: w.image, href: "collect.html#paintings" })),
     ...WORKS.filter((w) => w.category === "digital").sort(() => Math.random() - 0.5).map((w) => ({ title: w.title + " — signed print", image: w.image, href: "collect.html#prints" })),
   ].slice(0, 3).map((x) =>
-    `<a href="${x.href}"><img src="${esc(thumb(x.image))}" data-full="${esc(x.image)}" alt="${esc(x.title)}" loading="lazy"></a>`).join("");
+    `<a href="${x.href}"><img src="${esc(thumb(x.image))}" data-full="${esc(x.image)}"${dims(x.image)} alt="${esc(x.title)}" loading="lazy" decoding="async"></a>`).join("");
 
   /* ---------- Works page: filters and grid / index views ---------- */
   const worksEl = $('[data-render="works"]');

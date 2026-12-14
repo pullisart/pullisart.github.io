@@ -17,7 +17,7 @@
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const thumb = (src) => (/\.jpe?g$/i.test(src || "") ? "t-" + src : src);
+  const thumb = (src) => (/\.jpe?g$/i.test(src || "") ? "t-" + src.replace(/\.jpe?g$/i, ".webp") : src);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const rand = (a, b) => a + Math.random() * (b - a);
   const shuffled = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -90,7 +90,8 @@
     surface.textContent = "";
     pieces = pick(Math.min(pl.n, WORKS.length)).map((w, i) => {
       const fw = pl.min + (pl.max - pl.min) * Math.pow(Math.random(), 1.5);
-      const ratio = 2000 / 1414;                  // most works; corrected when the image loads
+      const d = (window.SIZES || {})[w.image];
+      const ratio = d ? d[1] / d[0] : 2000 / 1414;  // from sizes.js; corrected when the image loads
       let width = fw * W;
       if (width * ratio > pl.maxH * H) width = (pl.maxH * H) / ratio;
       const el = document.createElement("a");
@@ -255,7 +256,7 @@
   if (!el) return;
   const WORKS = (window.WORKS || []).filter((w) => w && w.id && w.image);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const thumb = (src) => (/\.jpe?g$/i.test(src || "") ? "t-" + src : src);
+  const thumb = (src) => (/\.jpe?g$/i.test(src || "") ? "t-" + src.replace(/\.jpe?g$/i, ".webp") : src);
   const shuffled = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
   const DECKS = [

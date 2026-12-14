@@ -542,7 +542,7 @@ window.WORKS = [
     image: "d-2021-10-26-exp-1.jpg", more: [], text: "", exhibitions: []
   },
   {
-    id: "d-2021-10-22-sti3man", no: "PD-032", title: "Sti3man", date: "2021-10-22", year: "2021",
+    id: "d-2021-10-22-sti3man", no: "PD-032", title: "Sti<3man", date: "2021-10-22", year: "2021",
     category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
     selected: false,
     image: "d-2021-10-22-sti3man.jpg", more: [], text: "", exhibitions: []

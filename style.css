@@ -309,3 +309,8 @@ dialog.zoom.single .arrow, dialog.zoom.single .count { display: none; }
 .collect-card .sale { margin: 4px 0 6px; }
 .collect-card .buy { display: inline-block; }
 .collect-card .buy:hover { text-decoration: underline; }
+
+/* a work's characteristics, on its page */
+.work-info dl.specs { display: grid; gap: 7px; margin: 18px 0 30px; }
+.work-info dl.specs div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 12px; }
+.work-info dl.specs dt { position: static; color: var(--muted); }

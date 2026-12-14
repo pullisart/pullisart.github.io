@@ -111,6 +111,7 @@
         <img src="${esc(thumb(w.image))}" data-full="${esc(w.image)}" alt="${esc(altText(w))}" loading="lazy" decoding="async">
         <div class="cap"><span class="t">${esc(titleYear(w))}</span></div>
       </a>
+      ${!print && w.medium ? `<p class="meta muted sale" style="margin-bottom:0">${esc([w.medium, w.size].filter(Boolean).join(", "))}</p>` : ""}
       <p class="meta muted sale">${esc([saleOf(w), state].filter(Boolean).join(" · "))}</p>
       ${action}
     </article>`;
@@ -236,7 +237,14 @@
       const print = w.category === "digital" && forSale(w);
       const sale = forSale(w) ? [saleOf(w), print ? printsLeft(w) : "Available"].filter(Boolean).join(" · ") : "";
       const price = forSale(w) ? COLLECT.price || "Price on request" : "";
-      const lines = [w.year, w.medium, w.size].filter(Boolean).map((v) => `<dd>${esc(v)}</dd>`).join("");
+      // the work's characteristics, one labelled line each
+      const kind = { painting: "Painting", paper: "Work on paper", digital: "Digital work" }[w.category] || "";
+      const specs = [
+        ["Technique", w.medium && w.medium !== kind ? w.medium : w.medium || kind],
+        ["Size", w.size],
+        ["Year", w.year],
+        ["Edition", w.category === "digital" ? (COLLECT.digital || "") : saleOf(w)],
+      ].filter((r) => r[1]);
       workEl.innerHTML = `
         <div class="work-image" data-zoom-group>
           <button type="button" data-zoom="${esc(w.image)}" aria-label="Enlarge image"><img src="${esc(w.image)}" alt="${esc(altText(w))}" fetchpriority="high"></button>
@@ -245,7 +253,7 @@
           <div>
             <p class="meta muted" style="margin:0 0 10px">${esc(w.no)}</p>
             <h1>${esc(w.title)}</h1>
-            <dl class="meta"><dt>Details</dt>${lines}${sale ? `<dd class="muted">${esc(sale)}</dd>` : status ? `<dd class="muted">${esc(status)}</dd>` : ""}${price ? `<dd>${esc(price)}</dd>` : ""}</dl>
+            <dl class="meta specs">${specs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}<div><dt>Availability</dt><dd>${esc(forSale(w) ? (print ? printsLeft(w) || "Available" : "Available") : status || "On request")}</dd></div>${price ? `<div><dt>Price</dt><dd>${esc(price)}</dd></div>` : ""}</dl>
             <a class="inquire" href="${esc(mailto((print ? "Signed print: " : ask ? "Inquiry: " : "About: ") + ref(w)))}">${print ? "Reserve a signed print →" : ask ? "Inquire about this work →" : "Ask about this work →"}</a>
             ${forSale(w) ? `<p class="meta muted" style="margin:14px 0 0"><a href="collect.html">How to collect →</a></p>` : ""}
             <p class="inquire-note meta muted">${esc(SITE.email)}</p>

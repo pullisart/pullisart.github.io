@@ -95,6 +95,645 @@ window.WORKS = [
     exhibitions: []
   },
 
+  /* ---------- WORKS ON PAPER: original drawings, 1/1, newest first
+     (date: the day the drawing was made, from the file name) ---------- */
+  {
+    id: "d-2023-10-15-coloured-shadows", no: "PD-106", title: "Coloured Shadows", date: "2023-10-15", year: "2023",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2023-10-15-coloured-shadows.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2023-03-16-untitled", no: "PD-105", title: "Untitled", date: "2023-03-16", year: "2023",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2023-03-16-untitled.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-12-25-impronta-di-colori", no: "PD-104", title: "Impronta di colori", date: "2022-12-25", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-12-25-impronta-di-colori.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-10-15-4", no: "PD-103", title: "4", date: "2022-10-15", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-10-15-4.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-10-06-cattura-di-colori", no: "PD-102", title: "Cattura di Colori", date: "2022-10-06", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-10-06-cattura-di-colori.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-10-02-ritmo", no: "PD-101", title: "Ritmo", date: "2022-10-02", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-10-02-ritmo.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-09-20-stickman-arso", no: "PD-100", title: "Stickman Arso", date: "2022-09-20", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-09-20-stickman-arso.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-09-16-gravita", no: "PD-099", title: "Gravità", date: "2022-09-16", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-09-16-gravita.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-09-09-intersezione-di-forme", no: "PD-098", title: "Intersezione di Forme", date: "2022-09-09", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-09-09-intersezione-di-forme.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-09-03-untitled", no: "PD-097", title: "Untitled", date: "2022-09-03", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-09-03-untitled.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-08-30-disordine-rosa", no: "PD-096", title: "Disordine Rosa", date: "2022-08-30", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-08-30-disordine-rosa.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-08-28-no", no: "PD-095", title: "No", date: "2022-08-28", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-08-28-no.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-07-20-urlo-profondo", no: "PD-094", title: "Urlo Profondo", date: "2022-07-20", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-07-20-urlo-profondo.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-07-08-3", no: "PD-093", title: "3", date: "2022-07-08", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-07-08-3.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-07-02-attesa", no: "PD-092", title: "Attesa", date: "2022-07-02", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-07-02-attesa.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-06-26-wild-colors", no: "PD-091", title: "Wild Colors", date: "2022-06-26", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-06-26-wild-colors.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-06-13-happy-memories", no: "PD-090", title: "Happy Memories", date: "2022-06-13", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-06-13-happy-memories.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-05-28-expression", no: "PD-089", title: "Expression", date: "2022-05-28", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-05-28-expression.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-05-17-forme-vive", no: "PD-088", title: "Forme Vive", date: "2022-05-17", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-05-17-forme-vive.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-05-09-scorcio-freddo", no: "PD-087", title: "Scorcio Freddo", date: "2022-05-09", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-05-09-scorcio-freddo.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-05-08-riflessioni", no: "PD-086", title: "Riflessioni", date: "2022-05-08", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-05-08-riflessioni.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-05-06-saturo", no: "PD-085", title: "Saturo", date: "2022-05-06", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-05-06-saturo.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-04-27-slegati", no: "PD-084", title: "Slegati", date: "2022-04-27", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-04-27-slegati.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-04-23-sguardi-molli", no: "PD-083", title: "Sguardi Molli", date: "2022-04-23", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-04-23-sguardi-molli.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-04-21-riflesso", no: "PD-082", title: "Riflesso", date: "2022-04-21", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-04-21-riflesso.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-04-15-untitled", no: "PD-081", title: "Untitled", date: "2022-04-15", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-04-15-untitled.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-04-09-stupore", no: "PD-080", title: "Stupore", date: "2022-04-09", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-04-09-stupore.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-04-07-fatica", no: "PD-079", title: "Fatica", date: "2022-04-07", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-04-07-fatica.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-04-05-verticale", no: "PD-078", title: "Verticale", date: "2022-04-05", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-04-05-verticale.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-04-01-vulnerabilita", no: "PD-077", title: "Vulnerabilità", date: "2022-04-01", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-04-01-vulnerabilita.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-03-21-visione-molle", no: "PD-076", title: "Visione Molle", date: "2022-03-21", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-03-21-visione-molle.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-03-14-caldo-scomposto", no: "PD-075", title: "Caldo Scomposto", date: "2022-03-14", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-03-14-caldo-scomposto.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-03-12-tensione", no: "PD-074", title: "Tensione", date: "2022-03-12", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-03-12-tensione.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-03-07-tratti", no: "PD-073", title: "Tratti", date: "2022-03-07", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-03-07-tratti.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-03-01-hug", no: "PD-072", title: "Hug", date: "2022-03-01", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-03-01-hug.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-02-19-far-door", no: "PD-071", title: "Far Door", date: "2022-02-19", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-02-19-far-door.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-02-13-not-hidden", no: "PD-070", title: "Not hidden", date: "2022-02-13", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-02-13-not-hidden.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-02-12-malinconia", no: "PD-069", title: "Malinconia", date: "2022-02-12", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-02-12-malinconia.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-02-10-forme-di-colori", no: "PD-068", title: "Forme di colori", date: "2022-02-10", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-02-10-forme-di-colori.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-02-09-chiuso-dentro", no: "PD-067", title: "Chiuso Dentro", date: "2022-02-09", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-02-09-chiuso-dentro.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-02-07-calma-lenta", no: "PD-066", title: "Calma Lenta", date: "2022-02-07", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-02-07-calma-lenta.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-02-05-2", no: "PD-065", title: "2", date: "2022-02-05", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-02-05-2.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-02-04-soft-scream", no: "PD-064", title: "Soft Scream", date: "2022-02-04", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-02-04-soft-scream.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-02-01-1", no: "PD-063", title: "1", date: "2022-02-01", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-02-01-1.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-01-30-stickman-progression", no: "PD-062", title: "Stickman progression", date: "2022-01-30", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-01-30-stickman-progression.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-01-28-untitled", no: "PD-061", title: "Untitled", date: "2022-01-28", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-01-28-untitled.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-01-21-infinito", no: "PD-060", title: "Infinito", date: "2022-01-21", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-01-21-infinito.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-01-19-sfogo", no: "PD-059", title: "Sfogo", date: "2022-01-19", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-01-19-sfogo.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-01-16-dream", no: "PD-058", title: "Dream", date: "2022-01-16", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-01-16-dream.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-01-13-vicinanza", no: "PD-057", title: "Vicinanza", date: "2022-01-13", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-01-13-vicinanza.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-01-11-untitled", no: "PD-056", title: "Untitled", date: "2022-01-11", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-01-11-untitled.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-01-08-incubi-molli", no: "PD-055", title: "Incubi Molli", date: "2022-01-08", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-01-08-incubi-molli.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-01-07-scomposto", no: "PD-054", title: "Scomposto", date: "2022-01-07", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-01-07-scomposto.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2022-01-04-not-pure", no: "PD-053", title: "Not pure", date: "2022-01-04", year: "2022",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2022-01-04-not-pure.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-12-29-rigido", no: "PD-052", title: "Rigido", date: "2021-12-29", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-12-29-rigido.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-12-26-out", no: "PD-051", title: "Out", date: "2021-12-26", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-12-26-out.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-12-25-smorfie", no: "PD-050", title: "Smorfie", date: "2021-12-25", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-12-25-smorfie.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-12-19-disordine", no: "PD-049", title: "Disordine", date: "2021-12-19", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-12-19-disordine.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-12-17-senza-titolo", no: "PD-048", title: "Senza titolo", date: "2021-12-17", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-12-17-senza-titolo.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-12-14-riflessi", no: "PD-047", title: "Riflessi", date: "2021-12-14", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-12-14-riflessi.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-12-08-quiete", no: "PD-046", title: "Quiete", date: "2021-12-08", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-12-08-quiete.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-12-07-untitled", no: "PD-045", title: "Untitled", date: "2021-12-07", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-12-07-untitled.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-12-05-near", no: "PD-044", title: "Near", date: "2021-12-05", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-12-05-near.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-12-02-forme-pigre", no: "PD-043", title: "Forme Pigre", date: "2021-12-02", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-12-02-forme-pigre.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-11-24-still-life", no: "PD-042", title: "Still life", date: "2021-11-24", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-11-24-still-life.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-11-22-tratti-veloci", no: "PD-041", title: "Tratti Veloci", date: "2021-11-22", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-11-22-tratti-veloci.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-11-20-colori-nel-buio", no: "PD-040", title: "Colori nel buio", date: "2021-11-20", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-11-20-colori-nel-buio.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-11-15-sensazioni", no: "PD-039", title: "Sensazioni", date: "2021-11-15", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-11-15-sensazioni.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-11-10-union", no: "PD-038", title: "Union", date: "2021-11-10", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-11-10-union.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-11-07-germoglio", no: "PD-037", title: "Germoglio", date: "2021-11-07", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-11-07-germoglio.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-11-04-stickman-serie-2", no: "PD-036", title: "Stickman Serie 2", date: "2021-11-04", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-11-04-stickman-serie-2.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-11-01-scream", no: "PD-035", title: "Scream", date: "2021-11-01", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-11-01-scream.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-10-28-pensieri", no: "PD-034", title: "Pensieri", date: "2021-10-28", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-10-28-pensieri.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-10-26-exp-1", no: "PD-033", title: "Exp 1", date: "2021-10-26", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-10-26-exp-1.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-10-22-sti3man", no: "PD-032", title: "Sti3man", date: "2021-10-22", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-10-22-sti3man.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-10-18-untitled", no: "PD-031", title: "Untitled", date: "2021-10-18", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-10-18-untitled.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-10-16-sguardo", no: "PD-030", title: "Sguardo", date: "2021-10-16", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-10-16-sguardo.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-10-12-pain", no: "PD-029", title: "Pain", date: "2021-10-12", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-10-12-pain.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-10-08-elements", no: "PD-028", title: "Elements", date: "2021-10-08", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-10-08-elements.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-10-04-sides", no: "PD-027", title: "Sides", date: "2021-10-04", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-10-04-sides.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-09-30-carnival", no: "PD-026", title: "Carnival", date: "2021-09-30", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-09-30-carnival.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-09-25-games-party", no: "PD-025", title: "Games Party", date: "2021-09-25", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-09-25-games-party.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-09-23-lines", no: "PD-024", title: "Lines", date: "2021-09-23", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-09-23-lines.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-09-23-discomposed", no: "PD-023", title: "Discomposed", date: "2021-09-23", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-09-23-discomposed.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-09-21-stickman-serie", no: "PD-022", title: "Stickman Serie", date: "2021-09-21", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-09-21-stickman-serie.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-09-16-legame", no: "PD-021", title: "Legame", date: "2021-09-16", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-09-16-legame.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-09-14-ballet", no: "PD-020", title: "Ballet", date: "2021-09-14", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-09-14-ballet.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-09-11-vision", no: "PD-019", title: "Vision", date: "2021-09-11", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-09-11-vision.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-09-08-nimbleness", no: "PD-018", title: "Nimbleness", date: "2021-09-08", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-09-08-nimbleness.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-09-05-aeolic-vase", no: "PD-017", title: "Aeolic Vase", date: "2021-09-05", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-09-05-aeolic-vase.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-09-03-the-kiss", no: "PD-016", title: "The Kiss", date: "2021-09-03", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-09-03-the-kiss.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-09-01-more-emotions", no: "PD-015", title: "More Emotions", date: "2021-09-01", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-09-01-more-emotions.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-08-31-glances", no: "PD-014", title: "Glances", date: "2021-08-31", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-08-31-glances.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-08-04-listen-to-the-sounds", no: "PD-013", title: "Listen to the sounds", date: "2021-08-04", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-08-04-listen-to-the-sounds.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-07-30-thoughts", no: "PD-012", title: "Thoughts", date: "2021-07-30", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-07-30-thoughts.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-07-27-dance-of-lights", no: "PD-011", title: "Dance of lights", date: "2021-07-27", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-07-27-dance-of-lights.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-07-21-circular-slowness", no: "PD-010", title: "Circular Slowness", date: "2021-07-21", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-07-21-circular-slowness.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-07-19-curved-knight", no: "PD-009", title: "Curved Knight", date: "2021-07-19", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-07-19-curved-knight.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-07-14-twofold", no: "PD-008", title: "Twofold", date: "2021-07-14", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-07-14-twofold.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-07-13-stickman", no: "PD-007", title: "Stickman", date: "2021-07-13", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-07-13-stickman.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-07-11-sweet-heart", no: "PD-006", title: "Sweet Heart", date: "2021-07-11", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-07-11-sweet-heart.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-07-10-angry-mountain", no: "PD-005", title: "Angry Mountain", date: "2021-07-10", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-07-10-angry-mountain.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-07-08-color-palette", no: "PD-004", title: "Color Palette", date: "2021-07-08", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-07-08-color-palette.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-07-07-strange-reality", no: "PD-003", title: "Strange Reality", date: "2021-07-07", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-07-07-strange-reality.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-07-06-coral-tree", no: "PD-002", title: "Coral Tree", date: "2021-07-06", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-07-06-coral-tree.jpg", more: [], text: "", exhibitions: []
+  },
+  {
+    id: "d-2021-07-05-paper-wave", no: "PD-001", title: "Paper Wave", date: "2021-07-05", year: "2021",
+    category: "paper", medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)", status: "available",
+    selected: false,
+    image: "d-2021-07-05-paper-wave.jpg", more: [], text: "", exhibitions: []
+  },
+
   /* ---------- DIGITAL WORKS (from your print files) ---------- */
   {
     id: "2", no: "", title: "2", year: "",

@@ -242,7 +242,8 @@
       const specs = [
         ["Technique", w.medium && w.medium !== kind ? w.medium : w.medium || kind],
         ["Size", w.size],
-        ["Year", w.year],
+        ["Date", w.date ? new Date(w.date + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : ""],
+        ["Year", w.date ? "" : w.year],
         ["Edition", w.category === "digital" ? (COLLECT.digital || "") : saleOf(w)],
       ].filter((r) => r[1]);
       workEl.innerHTML = `

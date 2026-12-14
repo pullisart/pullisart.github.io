@@ -16,6 +16,7 @@
   const DESKTOP = [
     { id: "portfolio",   label: "Portfolio",          art: "" },
     { id: "paintings",   label: "Paintings",          art: "" },
+    { id: "paper",       label: "Works on paper",     art: "" },
     { id: "prints",      label: "Prints",             art: "" },
     { id: "exhibitions", label: "Exhibitions",        art: "" },
     { id: "archive",     label: "Archive",            art: "" },
@@ -100,6 +101,7 @@
   const POOLS = {
     portfolio: (selected.length ? selected : WORKS).map((w) => w.image),
     paintings: paintings.map((w) => w.image),
+    paper: paper.map((w) => w.image),
     prints: digital.map((w) => w.image),
     archive: WORKS.map((w) => w.image),
     exhibitions: posters,
@@ -476,7 +478,8 @@
   const OPEN = {
     portfolio: () => gallery("portfolio", "Portfolio", selected.length ? selected : WORKS.slice(0, 12), { from: iconEl("portfolio"), after: `<p style="margin-top:22px"><a href="#" data-win="archive">The whole archive →</a></p>` }),
     paintings: () => gallery("paintings", "Paintings", paintings, { from: iconEl("paintings") }),
-    paper: () => gallery("paper", "Works on paper", paper, { empty: "Works on paper are on their way.", from: iconEl("paintings") }),
+    paper: () => gallery("paper", "Works on paper", paper, { empty: "Works on paper are on their way.", from: iconEl("paper"),
+      after: `<p style="margin-top:22px;max-width:32em">Original drawings in watercolour and markers on F4 paper, each one 1/1. <a href="collect.html#paper">How to collect →</a></p>` }),
     digital: () => gallery("digital", "Digital works", digital, { from: iconEl("portfolio") }),
     prints: () => gallery("prints", "Prints", digital, { from: iconEl("prints"), open: viewPrint, sub: (w) => ["30 × 40 cm · edition of 2", printsLeft(w), PRICE].filter(Boolean).join(" · "),
       after: `<p style="margin-top:22px;max-width:32em">Every digital work is printed at 30 × 40 cm in an edition of two, each print signed by the artist. <a href="collect.html#prints">How to collect →</a></p>` }),

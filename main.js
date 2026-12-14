@@ -8,7 +8,7 @@
   const WORKS = window.WORKS || [];
   const EDITIONS = window.EDITIONS || [];
   const SHOWS = window.EXHIBITIONS || [];
-  const STATUS = { available: "Available", reserved: "Reserved", collection: "Private collection", nfs: "Not for sale" };
+  const STATUS = { available: "Available", reserved: "Reserved", sold: "Sold", collection: "Private collection", nfs: "Not for sale" };
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -68,7 +68,7 @@
         <img src="${esc(thumb(w.image))}" data-full="${esc(w.image)}" alt="${esc(altText(w))}" loading="lazy" decoding="async">
         <div class="cap">
           <span class="t">${esc(titleYear(w))}</span>
-          ${w.status && w.status !== "available" ? `<span class="s meta muted">${esc(STATUS[w.status] || "")}</span>` : ""}
+          <span class="s meta muted">${esc(w.status && w.status !== "available" ? STATUS[w.status] || "" : (window.COLLECT || {}).price || "Price on request")}</span>
         </div>
       </a>
     </article>`;
@@ -80,7 +80,7 @@
       <span class="yr meta">${esc(w.year)}</span>
       <span class="md muted">${esc(w.medium)}</span>
       <span class="sz meta">${esc(w.size)}</span>
-      <span class="meta muted">${esc(STATUS[w.status] || "")}</span>
+      <span class="meta muted">${esc(w.status && w.status !== "available" ? STATUS[w.status] || "" : (window.COLLECT || {}).price || "Price on request")}</span>
     </a>`;
 
   const editionCard = (e) => {
@@ -101,7 +101,7 @@
   const forSale = (w) => !w.status || w.status === "available";
   const collectCard = (w) => {
     const print = w.category === "digital";
-    const state = print ? printsLeft(w) : (forSale(w) ? "Available" : STATUS[w.status] || "");
+    const state = forSale(w) ? [print ? printsLeft(w) : "Available", COLLECT.price || "Price on request"].filter(Boolean).join(" · ") : STATUS[w.status] || "";
     const action = forSale(w)
       ? `<a class="meta buy" href="${esc(mailto((print ? "Signed print: " : "Inquiry: ") + ref(w)))}">${print ? "Reserve a print →" : "Inquire →"}</a>`
       : "";
@@ -235,6 +235,7 @@
       const ask = forSale(w) || w.status === "reserved";
       const print = w.category === "digital" && forSale(w);
       const sale = forSale(w) ? [saleOf(w), print ? printsLeft(w) : "Available"].filter(Boolean).join(" · ") : "";
+      const price = forSale(w) ? COLLECT.price || "Price on request" : "";
       const lines = [w.year, w.medium, w.size].filter(Boolean).map((v) => `<dd>${esc(v)}</dd>`).join("");
       workEl.innerHTML = `
         <div class="work-image" data-zoom-group>
@@ -244,9 +245,9 @@
           <div>
             <p class="meta muted" style="margin:0 0 10px">${esc(w.no)}</p>
             <h1>${esc(w.title)}</h1>
-            <dl class="meta"><dt>Details</dt>${lines}${sale ? `<dd class="muted">${esc(sale)}</dd>` : status ? `<dd class="muted">${esc(status)}</dd>` : ""}</dl>
+            <dl class="meta"><dt>Details</dt>${lines}${sale ? `<dd class="muted">${esc(sale)}</dd>` : status ? `<dd class="muted">${esc(status)}</dd>` : ""}${price ? `<dd>${esc(price)}</dd>` : ""}</dl>
             <a class="inquire" href="${esc(mailto((print ? "Signed print: " : ask ? "Inquiry: " : "About: ") + ref(w)))}">${print ? "Reserve a signed print →" : ask ? "Inquire about this work →" : "Ask about this work →"}</a>
-            ${forSale(w) ? `<p class="meta muted" style="margin:14px 0 0"><a href="collect.html">${esc(COLLECT.prices || "Prices on request")} · how to collect →</a></p>` : ""}
+            ${forSale(w) ? `<p class="meta muted" style="margin:14px 0 0"><a href="collect.html">How to collect →</a></p>` : ""}
             <p class="inquire-note meta muted">${esc(SITE.email)}</p>
           </div>
           <div class="measure">${w.text ? `<p>${esc(w.text)}</p>` : ""}</div>

@@ -22,7 +22,7 @@ window.SITE = {
 /* ---------------------------------------------------------------------
    ARTWORKS
    category: "painting", "paper" or "digital"
-   status:   "available" | "reserved" | "collection" | "nfs"
+   status:   "available" | "reserved" | "sold" | "collection" | "nfs"
              (collection = "Private collection", nfs = "Not for sale")
    selected: true  → shown first on the homepage (12 works in all:
              the selected ones, then the others in this order)
@@ -57,7 +57,7 @@ window.WORKS = [
     category: "painting",
     medium: "",
     size: "",
-    status: "collection",
+    status: "sold",
     selected: true,
     image: "panorama.jpg",
     more: [],
@@ -72,7 +72,7 @@ window.WORKS = [
     category: "painting",
     medium: "",
     size: "",
-    status: "collection",
+    status: "sold",
     selected: true,
     image: "inside-the-point.jpg",
     more: [],
@@ -87,7 +87,7 @@ window.WORKS = [
     category: "painting",
     medium: "",
     size: "",
-    status: "collection",
+    status: "available",
     selected: false,
     image: "untitled-pullis.jpg",
     more: [],
@@ -563,7 +563,8 @@ window.COLLECT = {
   painting: "Original, one of a kind",
   paper: "Original drawing, 1/1",
   digital: "Signed print, 30 × 40 cm, edition of 2",
-  prices: "Prices on request"
+  prices: "Prices on request",
+  price: "Price on request"          // shown on every work that is for sale
 };
 /* For new works on paper, use: medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)" */
 

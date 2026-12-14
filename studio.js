@@ -414,7 +414,8 @@
 
   /* ---------- What each icon opens ---------- */
   const iconEl = (id) => (icons.find((i) => i.id === id) || {}).el;
-  const statusOf = (w) => ({ available: "Available", reserved: "Reserved", collection: "Private collection", nfs: "Not for sale" }[w.status] || "");
+  const PRICE = (window.COLLECT || {}).price || "Price on request";
+  const statusOf = (w) => ({ reserved: "Reserved", sold: "Sold", collection: "Private collection", nfs: "Not for sale" }[w.status] || PRICE);
   const catName = { painting: "Painting", paper: "Work on paper", digital: "Digital work" };
 
   const gallery = (key, title, list, o = {}) => {
@@ -444,7 +445,7 @@
   const viewPrint = (w) => {
     win("p-" + w.id, (w.title || "Untitled") + " — signed print", `<div class="view">
       <div class="view-img"><img src="${esc(w.image)}" alt="${esc((w.title || "Untitled") + ", signed print by " + ART)}" data-zoom="${esc(w.image)}" decoding="async"></div>
-      <div class="view-cap"><div><span class="t">${esc(w.title || "Untitled")}</span><br><span class="m">${esc([COLLECT.digital || "Signed print, edition of 2", printsLeft(w)].filter(Boolean).join(" · "))}</span></div>
+      <div class="view-cap"><div><span class="t">${esc(w.title || "Untitled")}</span><br><span class="m">${esc([COLLECT.digital || "Signed print, edition of 2", printsLeft(w), PRICE].filter(Boolean).join(" · "))}</span></div>
       <div class="links"><a href="work.html?id=${encodeURIComponent(w.id)}">Open page →</a><a href="${esc(mail("Signed print: " + (w.title || "Untitled")))}">Reserve a print</a></div></div></div>`, { w: 500, h: 560 });
   };
 
@@ -477,7 +478,7 @@
     paintings: () => gallery("paintings", "Paintings", paintings, { from: iconEl("paintings") }),
     paper: () => gallery("paper", "Works on paper", paper, { empty: "Works on paper are on their way.", from: iconEl("paintings") }),
     digital: () => gallery("digital", "Digital works", digital, { from: iconEl("portfolio") }),
-    prints: () => gallery("prints", "Prints", digital, { from: iconEl("prints"), open: viewPrint, sub: (w) => ["30 × 40 cm · edition of 2", printsLeft(w)].filter(Boolean).join(" · "),
+    prints: () => gallery("prints", "Prints", digital, { from: iconEl("prints"), open: viewPrint, sub: (w) => ["30 × 40 cm · edition of 2", printsLeft(w), PRICE].filter(Boolean).join(" · "),
       after: `<p style="margin-top:22px;max-width:32em">Every digital work is printed at 30 × 40 cm in an edition of two, each print signed by the artist. <a href="collect.html#prints">How to collect →</a></p>` }),
     archive: () => {
       const tabs = [["", "All"], ["painting", "Paintings"], ["paper", "Paper"], ["digital", "Digital"]];

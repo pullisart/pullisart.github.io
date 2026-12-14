@@ -94,6 +94,28 @@
     </article>`;
   };
 
+  /* How a work can be collected */
+  const COLLECT = window.COLLECT || {};
+  const saleOf = (w) => COLLECT[w.category] || "";
+  const printsLeft = (w) => { const e = EDITIONS.find((x) => x.id === w.id); return (e && e.available) || w.prints || ""; };
+  const forSale = (w) => !w.status || w.status === "available";
+  const collectCard = (w) => {
+    const print = w.category === "digital";
+    const state = print ? printsLeft(w) : (forSale(w) ? "Available" : STATUS[w.status] || "");
+    const action = forSale(w)
+      ? `<a class="meta buy" href="${esc(mailto((print ? "Signed print: " : "Inquiry: ") + ref(w)))}">${print ? "Reserve a print →" : "Inquire →"}</a>`
+      : "";
+    return `
+    <article class="card collect-card">
+      <a href="${workUrl(w)}">
+        <img src="${esc(thumb(w.image))}" data-full="${esc(w.image)}" alt="${esc(altText(w))}" loading="lazy" decoding="async">
+        <div class="cap"><span class="t">${esc(titleYear(w))}</span></div>
+      </a>
+      <p class="meta muted sale">${esc([saleOf(w), state].filter(Boolean).join(" · "))}</p>
+      ${action}
+    </article>`;
+  };
+
   const fill = (el, html, emptyText) => { el.innerHTML = html || `<p class="empty">${esc(emptyText)}</p>`; };
 
   /* ---------- Homepage catalogue: selected works first, then the rest
@@ -108,8 +130,8 @@
   /* Homepage "Collect" band: available paintings first, then editions */
   const bandEl = $('[data-render="editions-band"]');
   if (bandEl) bandEl.innerHTML = [
-    ...WORKS.filter((w) => w.status === "available").map((w) => ({ title: w.title, image: w.image, href: "collect.html" })),
-    ...EDITIONS.map((e) => ({ title: e.title + " — limited edition print", image: e.image, href: "collect.html#editions" })),
+    ...WORKS.filter((w) => w.category !== "digital" && forSale(w)).map((w) => ({ title: w.title, image: w.image, href: "collect.html#paintings" })),
+    ...WORKS.filter((w) => w.category === "digital").sort(() => Math.random() - 0.5).map((w) => ({ title: w.title + " — signed print", image: w.image, href: "collect.html#prints" })),
   ].slice(0, 3).map((x) =>
     `<a href="${x.href}"><img src="${esc(thumb(x.image))}" data-full="${esc(x.image)}" alt="${esc(x.title)}" loading="lazy"></a>`).join("");
 
@@ -138,9 +160,22 @@
     draw();
   }
 
-  /* ---------- Collect page: available paintings and editions ---------- */
-  const avEl = $('[data-render="available"]');
-  if (avEl) fill(avEl, WORKS.filter((w) => w.status === "available").map(card).join(""), "All paintings are in collections at the moment. Write to hear about new work.");
+  /* ---------- Collect page: paintings, works on paper, signed prints ---------- */
+  $$('[data-render="collect"]').forEach((el) => {
+    const cat = el.dataset.cat;
+    const list = WORKS.filter((w) => w.category === cat).sort((a, b) => forSale(b) - forSale(a));
+    fill(el, list.map(collectCard).join(""), el.dataset.empty || "Coming soon.");
+  });
+  $$('[data-count]').forEach((el) => {
+    const list = WORKS.filter((w) => w.category === el.dataset.count);
+    const free = list.filter(forSale).length;
+    el.textContent = !list.length ? "Coming soon" : el.dataset.count === "digital" ? list.length + " works" : free + (free === 1 ? " available" : " available");
+  });
+  $$('[data-cover]').forEach((el) => {
+    const list = WORKS.filter((w) => w.category === el.dataset.cover);
+    const w = list[Math.floor(Math.random() * list.length)];
+    if (w) el.innerHTML = `<img src="${esc(thumb(w.image))}" data-full="${esc(w.image)}" alt="" loading="lazy" decoding="async">`;
+  });
   const edEl = $('[data-render="editions"]');
   if (edEl) fill(edEl, EDITIONS.map(editionCard).join(""), "Editions will appear here.");
 
@@ -197,7 +232,9 @@
       const prev = WORKS[(i - 1 + WORKS.length) % WORKS.length];
       const next = WORKS[(i + 1) % WORKS.length];
       const status = STATUS[w.status] || "";
-      const ask = w.status === "available" || w.status === "reserved";
+      const ask = forSale(w) || w.status === "reserved";
+      const print = w.category === "digital" && forSale(w);
+      const sale = forSale(w) ? [saleOf(w), print ? printsLeft(w) : "Available"].filter(Boolean).join(" · ") : "";
       const lines = [w.year, w.medium, w.size].filter(Boolean).map((v) => `<dd>${esc(v)}</dd>`).join("");
       workEl.innerHTML = `
         <div class="work-image" data-zoom-group>
@@ -207,8 +244,9 @@
           <div>
             <p class="meta muted" style="margin:0 0 10px">${esc(w.no)}</p>
             <h1>${esc(w.title)}</h1>
-            <dl class="meta"><dt>Details</dt>${lines}${status ? `<dd class="muted">${esc(status)}</dd>` : ""}</dl>
-            <a class="inquire" href="${esc(mailto((ask ? "Inquiry: " : "About: ") + ref(w)))}">${ask ? "Inquire about this work →" : "Ask about this work →"}</a>
+            <dl class="meta"><dt>Details</dt>${lines}${sale ? `<dd class="muted">${esc(sale)}</dd>` : status ? `<dd class="muted">${esc(status)}</dd>` : ""}</dl>
+            <a class="inquire" href="${esc(mailto((print ? "Signed print: " : ask ? "Inquiry: " : "About: ") + ref(w)))}">${print ? "Reserve a signed print →" : ask ? "Inquire about this work →" : "Ask about this work →"}</a>
+            ${forSale(w) ? `<p class="meta muted" style="margin:14px 0 0"><a href="collect.html">${esc(COLLECT.prices || "Prices on request")} · how to collect →</a></p>` : ""}
             <p class="inquire-note meta muted">${esc(SITE.email)}</p>
           </div>
           <div class="measure">${w.text ? `<p>${esc(w.text)}</p>` : ""}</div>

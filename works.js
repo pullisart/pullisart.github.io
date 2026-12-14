@@ -553,6 +553,22 @@ window.WORKS = [
    Titles below come from your current print page: please confirm them.
    ------------------------------------------------------------------- */
 
+/* ---------------------------------------------------------------------
+   COLLECT — how each kind of work is offered.
+   Shown on the Collect page, on every work's page and in the Studio.
+   Every work is for sale unless its status says otherwise
+   (status: "collection", "reserved" or "nfs").
+   --------------------------------------------------------------------- */
+window.COLLECT = {
+  painting: "Original, one of a kind",
+  paper: "Original drawing, 1/1",
+  digital: "Signed print, 30 × 40 cm, edition of 2",
+  prices: "Prices on request"
+};
+/* For new works on paper, use: medium: "Watercolour and markers on paper", size: "F4 (about 21 × 33 cm)" */
+
+/* EDITIONS: digital works whose prints are already partly sold.
+   "available" says how many of the two signed prints are left. */
 window.EDITIONS = [
   { id: "sweet-dance", no: "PE-001", title: "Sweet Dance", year: "", edition: "Edition of 2", available: "1 available", price: "", image: "sweet-dance.jpg" },
   { id: "untitled-45", no: "PE-002", title: "Untitled 45", year: "", edition: "Edition of 2", available: "1 available", price: "", image: "untitled-45.jpg" },

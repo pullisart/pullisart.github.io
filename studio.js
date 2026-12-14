@@ -100,7 +100,7 @@
   const POOLS = {
     portfolio: (selected.length ? selected : WORKS).map((w) => w.image),
     paintings: paintings.map((w) => w.image),
-    prints: EDITIONS.map((e) => e.image),
+    prints: digital.map((w) => w.image),
     archive: WORKS.map((w) => w.image),
     exhibitions: posters,
   };
@@ -439,6 +439,15 @@
       <div class="links"><a href="work.html?id=${encodeURIComponent(w.id)}">Open page →</a><a href="${esc(mail("Inquiry: " + (w.title || "Untitled")))}">Inquire</a></div></div></div>`, { w: 520, h: 580 });
   };
 
+  const COLLECT = window.COLLECT || {};
+  const printsLeft = (w) => { const e = EDITIONS.find((x) => x.id === w.id); return (e && e.available) || w.prints || ""; };
+  const viewPrint = (w) => {
+    win("p-" + w.id, (w.title || "Untitled") + " — signed print", `<div class="view">
+      <div class="view-img"><img src="${esc(w.image)}" alt="${esc((w.title || "Untitled") + ", signed print by " + ART)}" data-zoom="${esc(w.image)}" decoding="async"></div>
+      <div class="view-cap"><div><span class="t">${esc(w.title || "Untitled")}</span><br><span class="m">${esc([COLLECT.digital || "Signed print, edition of 2", printsLeft(w)].filter(Boolean).join(" · "))}</span></div>
+      <div class="links"><a href="work.html?id=${encodeURIComponent(w.id)}">Open page →</a><a href="${esc(mail("Signed print: " + (w.title || "Untitled")))}">Reserve a print</a></div></div></div>`, { w: 500, h: 560 });
+  };
+
   const viewEdition = (e) => {
     win("e-" + e.id, e.title + " — print", `<div class="view">
       <div class="view-img"><img src="${esc(e.image)}" alt="${esc(e.title + " — limited edition print by " + ART)}" data-zoom="${esc(e.image)}" decoding="async"></div>
@@ -468,8 +477,8 @@
     paintings: () => gallery("paintings", "Paintings", paintings, { from: iconEl("paintings") }),
     paper: () => gallery("paper", "Works on paper", paper, { empty: "Works on paper are on their way.", from: iconEl("paintings") }),
     digital: () => gallery("digital", "Digital works", digital, { from: iconEl("portfolio") }),
-    prints: () => gallery("prints", "Prints", EDITIONS, { from: iconEl("prints"), open: viewEdition, sub: (e) => [e.edition, e.available].filter(Boolean).join(" · "),
-      after: `<p style="margin-top:22px;max-width:30em">Limited prints of selected works, in editions of two. <a href="collect.html#editions">How to reserve one →</a></p>` }),
+    prints: () => gallery("prints", "Prints", digital, { from: iconEl("prints"), open: viewPrint, sub: (w) => ["30 × 40 cm · edition of 2", printsLeft(w)].filter(Boolean).join(" · "),
+      after: `<p style="margin-top:22px;max-width:32em">Every digital work is printed at 30 × 40 cm in an edition of two, each print signed by the artist. <a href="collect.html#prints">How to collect →</a></p>` }),
     archive: () => {
       const tabs = [["", "All"], ["painting", "Paintings"], ["paper", "Paper"], ["digital", "Digital"]];
       const rows = (c) => {
@@ -511,17 +520,18 @@
       <p>Notes from the studio will live here: days of work, small things noticed on the way, drawings before they become paintings.</p>
       <p>The first page is still blank.<span class="caret" aria-hidden="true"></span></p></div>`, { w: 440, h: 320, from: iconEl("journal") }),
     collect: () => {
-      const avail = WORKS.filter((w) => w.status === "available");
+      const originals = WORKS.filter((w) => w.category !== "digital" && (!w.status || w.status === "available"));
       const el = win("collect", "How to collect.txt", `<div class="txt">
-        <p>Paintings and limited prints can be bought directly from the artist.</p>
-        ${avail.length ? `<h3>Available paintings</h3><ul class="gal">${avail.map((w, i) => `<li><button type="button" data-a="${i}"><span class="th">${img(w.image, w.title)}</span><span class="nm">${esc(w.title)}</span></button></li>`).join("")}</ul>` : ""}
+        <p>Every work here can be collected, directly from me.</p>
+        <p>Paintings: originals in acrylic, or acrylic and markers, on canvas. One of a kind.<br>Works on paper: original drawings in watercolour and markers on F4 paper, 1/1.<br>Digital works: signed prints, 30 × 40 cm, two of each.</p>
+        ${originals.length ? `<h3>Originals available now</h3><ul class="gal">${originals.map((w, i) => `<li><button type="button" data-a="${i}"><span class="th">${img(w.image, w.title)}</span><span class="nm">${esc(w.title)}</span></button></li>`).join("")}</ul>` : ""}
         <h3>How it works</h3>
-        <p>1. Choose a painting or a print.<br>2. Write with its title: you receive the price, more photographs and availability.<br>3. Payment and shipping are arranged directly, by email.</p>
-        <p><a href="#" data-win="prints">See the prints →</a></p>
-        <a class="btn" href="collect.html">Open the Collect page</a></div>`, { w: 560, h: 560, from: iconEl("collect") });
+        <p>1. Choose a painting, a drawing or a print.<br>2. Write with its title: you receive the price, more photographs and availability.<br>3. Payment and shipping are arranged directly, by email.</p>
+        <p>Prices on request. <a href="#" data-win="prints">See the prints →</a></p>
+        <a class="btn" href="collect.html">Open the Collect page</a></div>`, { w: 560, h: 580, from: iconEl("collect") });
       el.addEventListener("click", (e) => {
         const b = e.target.closest("[data-a]");
-        if (b) viewWork(avail[+b.dataset.a]);
+        if (b) viewWork(originals[+b.dataset.a]);
         const a = e.target.closest("[data-win]");
         if (a) { e.preventDefault(); OPEN[a.dataset.win](); }
       });
@@ -535,8 +545,7 @@
   /* ---------- The browser: search the whole site ---------- */
   const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const INDEX = [
-    ...WORKS.map((w) => ({ k: catName[w.category] || "Artwork", t: w.title || "Untitled", s: [w.medium, w.year, statusOf(w)].filter(Boolean).join(" · "), img: w.image, go: () => viewWork(w), q: [w.title, w.medium, w.category, catName[w.category], w.year, w.no, statusOf(w), "artwork work"].join(" ") })),
-    ...EDITIONS.map((e) => ({ k: "Print", t: e.title, s: [e.no, e.edition, e.available].filter(Boolean).join(" · "), img: e.image, go: () => viewEdition(e), q: [e.title, e.no, "print edition prints shop collect"].join(" ") })),
+    ...WORKS.map((w) => ({ k: catName[w.category] || "Artwork", t: w.title || "Untitled", s: [w.medium, w.year, w.category === "digital" ? "signed print, edition of 2" : statusOf(w)].filter(Boolean).join(" · "), img: w.image, go: () => viewWork(w), q: [w.title, w.medium, w.category, catName[w.category], w.year, w.no, statusOf(w), w.category === "digital" ? "print prints signed edition shop collect buy" : "original shop collect buy", "artwork work"].join(" ") })),
     ...SHOWS.map((s) => ({ k: "Exhibition", t: s.title, s: [s.place, s.city, s.dates].filter(Boolean).join(" · "), img: s.poster, go: () => viewShow(s), q: [s.title, s.place, s.city, s.dates, s.year, s.kind, "exhibition show"].join(" ") })),
     { k: "Category", t: "Paintings", s: paintings.length + " works", go: OPEN.paintings, q: "paintings painting canvas acrylic category" },
     { k: "Category", t: "Works on paper", s: paper.length ? paper.length + " works" : "Coming soon", go: OPEN.paper, q: "works on paper drawings drawing category" },

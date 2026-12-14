@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f1116">
-<title>Collect — Paintings and Limited Prints | Pullis</title>
-<meta name="description" content="How to buy a painting or a limited print by Pullis: available works, editions of two, and how to reserve one directly from the artist.">
+<title>Collect — Original Paintings, Drawings and Signed Prints | Pullis</title>
+<meta name="description" content="Every work by Pullis can be collected directly from the artist: original paintings in acrylic and markers, original drawings in watercolour and markers on paper (1/1), and signed 30 × 40 cm prints of each digital work, in editions of two.">
 <link rel="canonical" href="https://www.pullisart.com/collect.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Collect — Paintings and Limited Prints | Pullis">
-<meta property="og:description" content="How to buy a painting or a limited print by Pullis: available works, editions of two, and how to reserve one directly from the artist.">
+<meta property="og:title" content="Collect — Original Paintings, Drawings and Signed Prints | Pullis">
+<meta property="og:description" content="Every work by Pullis can be collected directly from the artist: original paintings in acrylic and markers, original drawings in watercolour and markers on paper (1/1), and signed 30 × 40 cm prints of each digital work, in editions of two.">
 <meta property="og:url" content="https://www.pullisart.com/collect.html">
 <meta property="og:image" content="https://www.pullisart.com/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=202612120401">
+<link rel="stylesheet" href="style.css?v=202612141544">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body data-page="collect">
@@ -40,27 +40,59 @@
 <main id="main">
   <div class="page-head">
     <h1>Collect</h1>
-    <p>Paintings and limited prints can be bought directly from the artist. Here is what is available now, and how to make a work yours.</p>
+    <p>Every work on this site can be collected, directly from the artist. Paintings and drawings are unique originals; each digital work is printed in an edition of two, signed by hand.</p>
+    <p class="meta muted" style="margin-top:14px">Prices on request · <a href="#how">How it works ↓</a></p>
   </div>
 
-  <!-- Paintings marked status: "available" in works.js appear here by themselves. -->
-  <section class="wrap collect-part" aria-labelledby="paintings-title">
-    <h2 id="paintings-title">Available paintings</h2>
-    <div class="grid" data-render="available"></div>
+  <!-- Three ways to collect: the counts and pictures come from works.js -->
+  <section class="wrap" aria-label="Three ways to collect">
+    <div class="ways">
+      <a class="way" href="#paintings">
+        <span class="way-pic" data-cover="painting"></span>
+        <span class="way-t">Paintings</span>
+        <span class="meta muted">Acrylic and markers on canvas, one of a kind</span>
+        <span class="meta" data-count="painting"></span>
+      </a>
+      <a class="way" href="#paper">
+        <span class="way-pic paper" data-cover="paper"></span>
+        <span class="way-t">Works on paper</span>
+        <span class="meta muted">Watercolour and markers on F4 paper, 1/1</span>
+        <span class="meta" data-count="paper"></span>
+      </a>
+      <a class="way" href="#prints">
+        <span class="way-pic" data-cover="digital"></span>
+        <span class="way-t">Signed prints</span>
+        <span class="meta muted">Every digital work, 30 × 40 cm, edition of 2</span>
+        <span class="meta" data-count="digital"></span>
+      </a>
+    </div>
   </section>
 
-  <section class="wrap collect-part" id="editions" aria-labelledby="editions-title">
-    <h2 id="editions-title">Editions</h2>
-    <p class="measure collect-note">Selected works as limited prints, in editions of two. Each print stays true to the colours of the original work.</p>
-    <!-- Add when known: "Printed as (technique) on (paper), signed and numbered by the artist." -->
-    <div class="grid" data-render="editions" data-zoom-group></div>
+  <section class="wrap collect-part" id="paintings" aria-labelledby="paintings-title">
+    <h2 id="paintings-title">Paintings</h2>
+    <p class="measure collect-note">Unique originals in acrylic, or acrylic and markers, on canvas. Sizes vary from work to work: each work's page gives its measurements. More paintings are being added.</p>
+    <div class="grid" data-render="collect" data-cat="painting" data-empty="New paintings are being added. Write to hear about them first."></div>
+  </section>
+
+  <section class="wrap collect-part" id="paper" aria-labelledby="paper-title">
+    <h2 id="paper-title">Works on paper</h2>
+    <p class="measure collect-note">Original drawings in watercolour and markers on F4 paper (about 21 × 33 cm). Each one exists once, 1/1.</p>
+    <div class="grid" data-render="collect" data-cat="paper" data-empty="The first drawings on paper are coming soon. Write to see them before they are online."></div>
+  </section>
+
+  <section class="wrap collect-part" id="prints" aria-labelledby="prints-title">
+    <span id="editions"></span>
+    <h2 id="prints-title">Signed prints</h2>
+    <p class="measure collect-note">Every digital work is printed at 30 × 40 cm in an edition of two, and each print is signed by the artist. Once both are gone, that work is not printed again.</p>
+    <!-- Add when known: the printing technique and paper, for example "Fine art print on cotton paper". -->
+    <div class="grid four" data-render="collect" data-cat="digital"></div>
   </section>
 
   <section class="wrap collect-part" id="how" aria-labelledby="how-title">
-    <h2 id="how-title">How to buy a work</h2>
+    <h2 id="how-title">How to collect a work</h2>
     <ol class="steps">
-      <li><span class="meta muted">01</span><h3>Choose</h3><p>Pick a painting or a print on this page, or any work in the catalogue.</p></li>
-      <li><span class="meta muted">02</span><h3>Write</h3><p>Send an email with the title of the work. You will receive the price, more photographs and its availability.</p></li>
+      <li><span class="meta muted">01</span><h3>Choose</h3><p>A painting, a drawing or a signed print, on this page or anywhere in the catalogue.</p></li>
+      <li><span class="meta muted">02</span><h3>Write</h3><p>Send an email with the title. You will receive the price, more photographs and the availability.</p></li>
       <li><span class="meta muted">03</span><h3>Confirm</h3><p>Payment and shipping are arranged directly with the artist, by email.</p></li>
       <li><span class="meta muted">04</span><h3>See it first</h3><p>In Taipei, works can be seen in person at Ohashicho and Infinito Cucina. Studio visits by appointment.</p></li>
     </ol>
@@ -76,8 +108,8 @@
   </div>
   <p class="meta muted" style="margin:0">© <span data-site="year">2026</span> PULLISART. All images © Pullis.</p>
 </footer>
-<script src="works.js?v=202612120401"></script>
-<script src="places.js?v=202612120401"></script>
-<script src="main.js?v=202612120401"></script>
+<script src="works.js?v=202612141544"></script>
+<script src="places.js?v=202612141544"></script>
+<script src="main.js?v=202612141544"></script>
 </body>
 </html>

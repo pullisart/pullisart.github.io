@@ -314,3 +314,13 @@ dialog.zoom.single .arrow, dialog.zoom.single .count { display: none; }
 .work-info dl.specs { display: grid; gap: 7px; margin: 18px 0 30px; }
 .work-info dl.specs div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 12px; }
 .work-info dl.specs dt { position: static; color: var(--muted); }
+
+/* One exhibition: its page */
+.show header h1 { font-size: var(--title); font-weight: 500; line-height: 1.08; letter-spacing: -.015em; margin: 0 0 14px; }
+.show > h2 { margin-top: 0; }
+.on-now { display: flex; align-items: center; gap: 8px; margin: 18px 0 0; }
+.on-now .dot { width: 7px; height: 7px; border-radius: 50%; background: #6fcf8f; box-shadow: 0 0 0 4px rgba(111, 207, 143, .15); flex: none; }
+.show-photos { columns: 3 260px; column-gap: var(--gap-x); margin-bottom: var(--gap-y); }
+.show-photos img { width: 100%; height: auto; margin: 0 0 var(--gap-x); break-inside: avoid; cursor: zoom-in; box-shadow: 0 0 0 1px var(--frame); }
+.show .grid { margin-bottom: var(--gap-y); }
+.show-list .poster-thumb { cursor: zoom-in; }

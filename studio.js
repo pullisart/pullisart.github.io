@@ -465,7 +465,7 @@
       ${s.onView ? `<p>${esc(s.onView)}.</p>` : ""}${s.about ? `<p style="color:var(--muted)">${esc(s.about)}</p>` : ""}
       ${s.address ? `<p style="font-family:var(--mono);font-size:12px">${esc(s.address)}</p>` : ""}
       ${s.poster ? `<p><img src="${esc(thumb(s.poster))}" data-full="${esc(s.poster)}" data-zoom="${esc(s.poster)}" alt="${esc("Poster: " + s.title)}" style="max-width:240px;cursor:zoom-in"></p>` : ""}
-      <p><a href="exhibitions.html">All exhibitions →</a></p></div>`, { w: 460, h: 540 });
+      <p>${s.id ? `<a href="exhibition.html?id=${encodeURIComponent(s.id)}">The exhibition →</a><br>` : ""}<a href="exhibitions.html">All exhibitions →</a></p></div>`, { w: 460, h: 540 });
   };
 
   const contactHtml = (intro) => `<div class="txt">

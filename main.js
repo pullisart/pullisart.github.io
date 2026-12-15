@@ -14,9 +14,22 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const titleYear = (w) => w.title + (w.year ? ", " + w.year : "");
-  const workUrl = (w) => "work.html?id=" + encodeURIComponent(w.id);
+  const workUrl = (w) => "work.html?id=" + encodeURIComponent(w.id);   // with WORK_PAGES on in the builder: "work-" + id + ".html"
+  /* Which work a link or address points to: work-<id>.html, or the older work.html?id=<id> */
+  const workIdOf = (href) => {
+    try {
+      const u = new URL(href, location.href);
+      const m = u.pathname.match(/\/work-([^/]+)\.html$/);
+      if (m) return decodeURIComponent(m[1]);
+      return u.pathname.endsWith("/work.html") ? u.searchParams.get("id") : null;
+    } catch (err) { return null; }
+  };
   const altText = (w) => w.alt || [w.title + " by " + (SITE.artist || "the artist"), w.medium].filter(Boolean).join(", ");
   const ref = (x) => x.title + (x.no ? " (" + x.no + ")" : "");
+  const showUrl = (s) => (s.id ? "exhibition.html?id=" + encodeURIComponent(s.id) : s.link || "exhibitions.html");
+  /* works shown in an exhibition: listed in the show's "works", or naming the show in their own "exhibitions" */
+  const showWorks = (s) => WORKS.filter((w) => (s.works || []).includes(w.id) || (w.exhibitions || []).includes(s.id));
+  const mapUrl = (s) => s.address ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((s.place || s.title).replace(/^[^A-Za-z]+/, "") + ", " + s.address) : "";
   const mailto = (subject) => "mailto:" + (SITE.email || "") + "?subject=" + encodeURIComponent(subject);
 
   /* Small, light copies of the photos ("t-" + file name, as .webp) are used in grids.
@@ -184,7 +197,8 @@
 
   /* ---------- Works shown in an exhibition ---------- */
   $$('[data-render="show-works"]').forEach((el) => {
-    const list = WORKS.filter((w) => (w.exhibitions || []).includes(el.dataset.show));
+    const s = SHOWS.find((x) => x.id === el.dataset.show) || { id: el.dataset.show };
+    const list = showWorks(s);
     fill(el, list.map(card).join(""), "Works from this exhibition will appear here.");
   });
 
@@ -196,20 +210,21 @@
       <span><span class="t">${esc(s.title)}</span><br><span class="meta muted">${esc([s.place, s.dates, s.kind].filter(Boolean).join(" \u00b7 "))}</span></span>
       <span class="muted">${esc(s.city)}</span>
       ${s.poster ? `<span class="poster-thumb" data-zoom="${esc(s.poster)}" title="View poster"><img src="${esc(thumb(s.poster))}" data-full="${esc(s.poster)}" alt="${esc("Poster: " + s.title)}" loading="lazy"></span>` : "<span></span>"}`;
-    return `<li>${s.link ? `<a href="${esc(s.link)}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
+    return `<li><a href="${esc(showUrl(s))}">${inner}</a></li>`;
   }).join("");
   $$('[data-render="on-view"]').forEach((viewEl) => {
     const now = SHOWS.filter((s) => s.onView);
     if (!now.length) { viewEl.closest("section")?.remove(); return; }
     viewEl.innerHTML = now.map((s) => {
       const name = s.place || s.title;
-      const map = s.address ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name.replace(/^[^A-Za-z]+/, "") + ", " + s.address) : "";
+      const map = mapUrl(s);
       return `<li><div>
         <span class="meta">Now</span>
         <span><span class="t">${esc(name)}</span><br>
           <span class="meta muted">${esc(s.onView)}</span>
           ${s.about ? `<br><span class="muted about-venue">${esc(s.about)}</span>` : ""}
-          ${s.address ? `<br><span class="meta">${esc(s.address)}</span><br><a class="meta" href="${esc(map)}" target="_blank" rel="noopener">Open in Google Maps \u2192</a>` : ""}</span>
+          ${s.address ? `<br><span class="meta">${esc(s.address)}</span><br><a class="meta" href="${esc(map)}" target="_blank" rel="noopener">Open in Google Maps \u2192</a>` : ""}
+          ${s.id ? `<br><a class="meta" href="${esc(showUrl(s))}">The exhibition \u2192</a>` : ""}</span>
         <span class="muted">${esc(s.city)}</span></div></li>`;
     }).join("");
   });
@@ -223,10 +238,60 @@
     }).join("");
   }
 
+  /* ---------- One exhibition: description, photos, works ---------- */
+  const showEl = $('[data-render="exhibition"]');
+  if (showEl) {
+    const id = new URLSearchParams(location.search).get("id") || location.hash.replace("#", "");
+    const i = SHOWS.findIndex((s) => s.id === id);
+    const s = SHOWS[i];
+    if (!s) {
+      showEl.innerHTML = `<div class="page-head"><h1>Exhibition not found</h1><p><a href="exhibitions.html">See all exhibitions \u2192</a></p></div>`;
+    } else {
+      const prev = SHOWS[(i - 1 + SHOWS.length) % SHOWS.length];
+      const next = SHOWS[(i + 1) % SHOWS.length];
+      const works = showWorks(s);
+      const text = [].concat(s.text || []).filter(Boolean);
+      const map = mapUrl(s);
+      const name = [s.title, s.place].filter(Boolean).join(", ");
+      showEl.innerHTML = `
+        <article class="show">
+          <header>
+            <div>
+              <p class="meta muted" style="margin:0">${esc(s.kind || "Exhibition")}<br>${esc(s.year)}</p>
+              ${s.poster ? `<div data-zoom-group><img class="show-poster" src="${esc(thumb(s.poster))}" data-full="${esc(s.poster)}"${dims(s.poster)} alt="${esc("Poster: " + name)}" data-zoom="${esc(s.poster)}"></div>` : ""}
+            </div>
+            <div>
+              <h1>${esc(s.title)}</h1>
+              <p class="meta" style="margin:0">${esc([s.city, s.dates].filter(Boolean).join(" \u00b7 "))}</p>
+              ${s.place || s.address ? `<p class="meta muted">${esc([s.place, s.address].filter(Boolean).join(" \u00b7 "))}${map ? ` \u00b7 <a href="${esc(map)}" target="_blank" rel="noopener">Map \u2192</a>` : ""}</p>` : ""}
+              ${s.onView ? `<p class="meta on-now"><span class="dot" aria-hidden="true"></span>On view now \u2014 ${esc(s.onView)}</p>` : ""}
+              <div class="measure" style="margin-top:28px">
+                ${text.map((p) => `<p>${esc(p)}</p>`).join("")}
+                ${s.about && !text.length ? `<p class="muted">${esc(s.about)}</p>` : ""}
+                ${(s.notes || []).filter(Boolean).map((p) => `<p class="muted">${esc(p)}</p>`).join("")}
+              </div>
+            </div>
+          </header>
+          ${(s.photos || []).length ? `<h2>Photos</h2>
+          <div class="show-photos" data-zoom-group>${s.photos.map((src) =>
+            `<img src="${esc(thumb(src))}" data-full="${esc(src)}"${dims(src)} alt="${esc("Exhibition view, " + name)}" loading="lazy" decoding="async" data-zoom="${esc(src)}">`).join("")}</div>` : ""}
+          ${works.length ? `<h2>${s.onView ? "Works on view" : "Works shown"}</h2><div class="grid">${works.map(card).join("")}</div>` : ""}
+          <nav class="pager" aria-label="More exhibitions">
+            <a href="${esc(showUrl(prev))}">\u2190 ${esc(prev.title)}</a>
+            <a href="exhibitions.html">All exhibitions</a>
+            <a href="${esc(showUrl(next))}">${esc(next.title)} \u2192</a>
+          </nav>
+        </article>`;
+      document.title = `${s.title} \u2014 ${[s.place, s.city].filter(Boolean).join(", ")} | ${SITE.artist || "Pullis"}`;
+      $('meta[name="description"]')?.setAttribute("content", `${s.kind || "Exhibition"} by ${SITE.artist || "Pullis"}: ${name}, ${[s.city, s.dates].filter(Boolean).join(", ")}.${text[0] ? " " + text[0] : ""}`.slice(0, 300));
+    }
+  }
+
   /* ---------- Single artwork page ---------- */
   const workEl = $('[data-render="work"]');
   if (workEl) {
-    const id = new URLSearchParams(location.search).get("id") || location.hash.replace("#", "");
+    const id = document.body.dataset.work || new URLSearchParams(location.search).get("id") || location.hash.replace("#", "");
+    const ready = workEl.dataset.static === id;   // the builder already wrote this work into the page
     const i = WORKS.findIndex((w) => w.id === id);
     const w = WORKS[i];
     if (!w) {
@@ -248,10 +313,11 @@
         ["Year", w.date ? "" : w.year],
         ["Edition", w.category === "digital" ? (COLLECT.digital || "") : saleOf(w)],
       ].filter((r) => r[1]);
-      workEl.innerHTML = `
+      const imageHTML = `
         <div class="work-image" data-zoom-group>
           <button type="button" data-zoom="${esc(w.image)}" aria-label="Enlarge image"><img src="${esc(w.image)}" alt="${esc(altText(w))}" fetchpriority="high"></button>
-        </div>
+        </div>`;
+      const restHTML = `
         <div class="work-info">
           <div>
             <p class="meta muted" style="margin:0 0 10px">${esc(w.no)}</p>
@@ -270,6 +336,14 @@
           <a href="works.html">All works</a>
           <a href="${workUrl(next)}">${esc(next.title)} →</a>
         </nav>`;
+      /* The text always comes fresh from works.js; a picture already on the page is kept, so nothing flickers */
+      const shown = $(".work-image img", workEl);
+      if (ready && shown && shown.getAttribute("src") === w.image) {
+        [...workEl.children].forEach((c) => { if (!c.classList.contains("work-image")) c.remove(); });
+        workEl.insertAdjacentHTML("beforeend", restHTML);
+      } else {
+        workEl.innerHTML = imageHTML + restHTML;
+      }
 
       /* Browse with the arrow keys, or swipe on the picture */
       const go = (x) => { location.href = workUrl(x); };
@@ -288,6 +362,7 @@
         if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? next : prev);
       });
 
+      if (!ready) {
       document.title = `${titleYear(w)} — ${w.medium || "Artwork"} | ${SITE.artist || "Pullis"}`;
       const desc = `${titleYear(w)}${w.medium ? ", " + w.medium.toLowerCase() : ""}${w.size ? ", " + w.size : ""}, by ${SITE.artist}. ${status}.`;
       $('meta[name="description"]')?.setAttribute("content", desc);
@@ -299,6 +374,7 @@
         artMedium: w.medium || undefined, image: new URL(w.image, location.href).href, url: location.href
       });
       document.head.appendChild(ld);
+      }
     }
   }
 
@@ -360,8 +436,8 @@
   /* ---------- Smooth page changes: the artwork glides from the grid to its page ---------- */
   const clearArt = () => $$("img").forEach((i) => { if (i.style.viewTransitionName) i.style.viewTransitionName = ""; });
   document.addEventListener("click", (e) => {
-    const a = e.target.closest('a[href^="work.html"]');
-    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    const a = e.target.closest("a[href]");
+    if (!a || !workIdOf(a.getAttribute("href")) || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     const im = a.querySelector("img");
     if (!im || $(".work-image")) return;
     clearArt();
@@ -371,10 +447,9 @@
     if (!e.viewTransition || $(".work-image")) return;
     const from = window.navigation?.activation?.from?.url;
     if (!from) return;
-    const u = new URL(from);
-    if (!u.pathname.endsWith("work.html")) return;
-    const id = u.searchParams.get("id");
-    const a = $$('a[href^="work.html"]').find((x) => new URL(x.href).searchParams.get("id") === id);
+    const id = workIdOf(from);
+    if (!id) return;
+    const a = $$("a[href]").find((x) => workIdOf(x.getAttribute("href")) === id);
     const im = a?.querySelector("img");
     clearArt();
     if (im) { im.style.viewTransitionName = "art"; e.viewTransition.finished.finally(clearArt); }

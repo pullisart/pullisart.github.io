@@ -94,6 +94,126 @@ window.WORKS = [
     text: "",
     exhibitions: []
   },
+  {
+    id: "untitled-painting-1",
+    no: "PA-005",
+    title: "Untitled",
+    year: "",
+    category: "painting",
+    medium: "Acrylic and markers on canvas",
+    size: "",
+    status: "available",
+    selected: false,
+    image: "untitled-painting-1.jpg",
+    more: [],
+    text: "",
+    exhibitions: []
+  },
+  {
+    id: "untitled-painting-2",
+    no: "PA-006",
+    title: "Untitled",
+    year: "",
+    category: "painting",
+    medium: "Acrylic and markers on canvas",
+    size: "",
+    status: "available",
+    selected: false,
+    image: "untitled-painting-2.jpg",
+    more: [],
+    text: "",
+    exhibitions: []
+  },
+  {
+    id: "untitled-painting-3",
+    no: "PA-007",
+    title: "Untitled",
+    year: "",
+    category: "painting",
+    medium: "Acrylic and markers on canvas",
+    size: "",
+    status: "available",
+    selected: false,
+    image: "untitled-painting-3.jpg",
+    more: [],
+    text: "",
+    exhibitions: []
+  },
+  {
+    id: "untitled-painting-4",
+    no: "PA-008",
+    title: "Untitled",
+    year: "",
+    category: "painting",
+    medium: "Acrylic and markers on canvas",
+    size: "",
+    status: "available",
+    selected: false,
+    image: "untitled-painting-4.jpg",
+    more: [],
+    text: "",
+    exhibitions: []
+  },
+  {
+    id: "untitled-painting-5",
+    no: "PA-009",
+    title: "Untitled",
+    year: "",
+    category: "painting",
+    medium: "Acrylic and markers on canvas",
+    size: "",
+    status: "available",
+    selected: false,
+    image: "untitled-painting-5.jpg",
+    more: [],
+    text: "",
+    exhibitions: []
+  },
+  {
+    id: "untitled-painting-6",
+    no: "PA-010",
+    title: "Untitled",
+    year: "",
+    category: "painting",
+    medium: "Acrylic and markers on canvas",
+    size: "",
+    status: "available",
+    selected: false,
+    image: "untitled-painting-6.jpg",
+    more: [],
+    text: "",
+    exhibitions: []
+  },
+  {
+    id: "untitled-painting-7",
+    no: "PA-011",
+    title: "Untitled",
+    year: "",
+    category: "painting",
+    medium: "Acrylic and markers on canvas",
+    size: "",
+    status: "available",
+    selected: false,
+    image: "untitled-painting-7.jpg",
+    more: [],
+    text: "",
+    exhibitions: []
+  },
+  {
+    id: "untitled-painting-8",
+    no: "PA-012",
+    title: "Untitled",
+    year: "",
+    category: "painting",
+    medium: "Acrylic and markers on canvas",
+    size: "",
+    status: "available",
+    selected: false,
+    image: "untitled-painting-8.jpg",
+    more: [],
+    text: "",
+    exhibitions: []
+  },
 
   /* ---------- WORKS ON PAPER: original drawings, 1/1, newest first
      (date: the day the drawing was made, from the file name) ---------- */
@@ -1218,29 +1338,58 @@ window.EDITIONS = [
 ];
 
 /* ---------------------------------------------------------------------
-   EXHIBITIONS — newest first, one block per show.
-   kind:   "Solo exhibition" or "Group exhibition" (the CV groups them)
-   onView: text shown under "On view now" while works are still there
-           (leave "" when the show is over)
-   about:  one sentence about the venue (shown with "On view now")
+   EXHIBITIONS — newest first, one block per show. Each show has its own page
+   (exhibition.html?id=...), opened from the Exhibitions list.
+   id:      short name used in the page address, e.g. "infinito-cucina-2026"
+   kind:    "Solo exhibition" or "Group exhibition" (the CV groups them)
+   onView:  text shown under "On view now" while works are still there
+            (leave "" when the show is over)
+   about:   one sentence about the venue
    address: street address; a "Map" link is made from it automatically
-   poster: file name of the exhibition poster (or "" for none)
-   link:   "#taipei-2025" opens the full exhibition section on the page
+   poster:  file name of the exhibition poster (or "" for none)
+   text:    the description, one paragraph per line in quotes
+   notes:   small lines under the description (curators, credits…)
+   photos:  photos of the exhibition, e.g. ["infinito-cucina-2026-2.jpg"]
+   works:   ids of the works shown or still on view, e.g. ["duality", "untitled-painting-3"]
+            (a work also counts when its own "exhibitions" list names this show)
    ------------------------------------------------------------------- */
 
 window.EXHIBITIONS = [
-  { year: "2026", title: "Italian Aperitivo", place: "Infinito Cucina", city: "Taipei", dates: "Sunday 6 December 2026", kind: "Solo exhibition",
+  { id: "infinito-cucina-2026", year: "2026", title: "Italian Aperitivo", place: "Infinito Cucina", city: "Taipei", dates: "Sunday 6 December 2026", kind: "Solo exhibition",
     onView: "Four major works on permanent display",
     about: "An intimate Italian omakase restaurant by chef Francesco Stagliano, open by reservation.",
-    address: "No. 138-3, Section 4, Civic Boulevard, Da\u2019an District, Taipei", poster: "poster-infinito-cucina-2026.jpg", link: "" },
-  { year: "2026", title: "Back to the Beginning (\u56de\u5230\u521d\u5fc3)", place: "CHiA Caf\u00e9 \u5609\u9ede\u5496\u5561", city: "Taipei", dates: "13\u201330 August 2026", kind: "Solo exhibition",
-    onView: "", about: "", address: "No. 291, Section 1, Dihua Street, Taipei", poster: "poster-chia-cafe-2026.jpg", link: "" },
-  { year: "2026", title: "Drubiaglissima", place: "", city: "Avigliana, Turin", dates: "25 July 2026", kind: "Solo exhibition",
-    onView: "", about: "", address: "", poster: "poster-drubiaglissima-2026.jpg", link: "" },
-  { year: "2025\u201326", title: "Pullis \u2014 Solo Exhibition", place: "\u5927\u6a4b\u753a Ohashicho", city: "Taipei", dates: "8 November 2025 \u2013 4 January 2026", kind: "Solo exhibition",
+    address: "No. 138-3, Section 4, Civic Boulevard, Da’an District, Taipei", poster: "poster-infinito-cucina-2026.jpg",
+    text: [],
+    notes: [],
+    photos: ["infinito-cucina-2026-1.jpg"],
+    works: [] },
+  { id: "chia-cafe-2026", year: "2026", title: "Back to the Beginning (回到初心)", place: "CHiA Café 嘉點咖啡", city: "Taipei", dates: "13–30 August 2026", kind: "Solo exhibition",
+    onView: "", about: "", address: "No. 291, Section 1, Dihua Street, Taipei", poster: "poster-chia-cafe-2026.jpg",
+    text: [],
+    notes: [],
+    photos: [],
+    works: [] },
+  { id: "drubiaglissima-2026", year: "2026", title: "Drubiaglissima", place: "", city: "Avigliana, Turin", dates: "25 July 2026", kind: "Solo exhibition",
+    onView: "", about: "", address: "", poster: "poster-drubiaglissima-2026.jpg",
+    text: [],
+    notes: [],
+    photos: [],
+    works: [] },
+  { id: "taipei-2025", year: "2025–26", title: "Pullis — Solo Exhibition", place: "大橋町 Ohashicho", city: "Taipei", dates: "8 November 2025 – 4 January 2026", kind: "Solo exhibition",
     onView: "Major works on permanent display",
     about: "A select shop for trend pieces and vintage finds in the old Dadaocheng neighbourhood.",
-    address: "No. 172, Anxi Street, Datong District, Taipei", poster: "poster-taipei-2025.jpg", link: "#taipei-2025" },
-  { year: "2023", title: "Sharewood", place: "", city: "Turin", dates: "5\u201317 June 2023", kind: "Solo exhibition",
-    onView: "", about: "", address: "", poster: "", link: "" }
+    address: "No. 172, Anxi Street, Datong District, Taipei", poster: "poster-taipei-2025.jpg",
+    text: [
+      "The exhibition brought together nine paintings, a series of limited-edition prints and the artist’s first drawings on paper at 大橋町 Ohashicho, a select shop for trend pieces and vintage finds in Taipei’s Datong District. It offered a first full view of the practice: works that start from small, everyday observations and grow into abstract structures of line, point and colour.",
+      "Major works by Pullis remain on permanent display at Ohashicho."
+    ],
+    notes: ["Curated by Lin Wei-Jung, Chu Hsiang-Ping, Chen Kun-Hon and Chang Wen-Long.", "Pullis 個展｜大橋町｜台北 2025–26"],
+    photos: [],
+    works: [] },
+  { id: "sharewood-2023", year: "2023", title: "Sharewood", place: "", city: "Turin", dates: "5–17 June 2023", kind: "Solo exhibition",
+    onView: "", about: "", address: "", poster: "poster-sharewood-2023.jpg",
+    text: [],
+    notes: [],
+    photos: [],
+    works: [] }
 ];
